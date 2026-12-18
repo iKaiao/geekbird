@@ -20,7 +20,7 @@
 
 运行 `python3 scripts/cloudflare.py` 会生成：
 
-- `dist/cloudflare/`：Pages 构建输出，共 24 个文件。
+- `dist/cloudflare/`：Pages 构建输出，文件列表见 `dist/cloudflare-manifest.json`。
 - `dist/geekbird-cloudflare-pages.zip`：同一目录内容的压缩包，解压后 `_worker.js` 位于根层。
 - `dist/cloudflare-manifest.json`：每个上线文件的 SHA-256。
 - `dist/cloudflare-SHA256SUMS`：压缩包和文件清单的校验值。

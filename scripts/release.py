@@ -9,13 +9,13 @@ from pathlib import Path
 import re
 import tarfile
 from urllib.parse import unquote, urljoin, urlsplit
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ("index.html", "service/index.html", "booking/index.html")
 FILES = (*PAGES, "404.html", "robots.txt", "sitemap.xml", "config.js", "assets/app.js", "assets/style.css", "assets/logo.svg",
-         "assets/images/feathers.webp", "assets/images/feathers-mobile.webp",
-         "assets/images/landscape.webp", "assets/images/landscape-mobile.webp",
-         "assets/images/architecture.webp", "assets/images/architecture-mobile.webp",
+         "assets/icons.svg", "assets/images/sky-workshop.webp",
+         "assets/images/equipment.webp", "assets/images/volunteers.webp",
          "assets/fonts/fonts.css", "assets/fonts/noto-sans-sc.woff2", "assets/fonts/manrope.woff2",
          "assets/fonts/noto-sans-sc-OFL.txt", "assets/fonts/manrope-OFL.txt")
 
@@ -57,7 +57,13 @@ def validate():
         path = ROOT / name
         assert path.is_file() and not path.is_symlink(), f"Missing or linked file: {name}"
         assert path.stat().st_size, f"Empty file: {name}"
+    svg_ids = {}
+    for name in FILES:
+        if name.endswith(".svg"):
+            root = ElementTree.parse(ROOT / name)
+            svg_ids[name] = {node.get("id") for node in root.iter() if node.get("id")}
     pages = {}
+    referenced_images = set()
     for name in PAGES:
         page = Page()
         page.feed((ROOT / name).read_text(encoding="utf-8"))
@@ -70,8 +76,12 @@ def validate():
                 continue
             target = file_for_url(name, link)
             assert target in FILES, f"Unpackaged link: {name}: {link}"
+            if target.endswith(".webp"):
+                referenced_images.add(target)
             if parts.path:
                 assert target != "booking/index.html", f"Unexpected intermediate booking link: {name}"
+            if parts.fragment and target in svg_ids:
+                assert parts.fragment in svg_ids[target], f"Missing icon: {name}: {link}"
             if parts.fragment and target in pages:
                 assert parts.fragment in pages[target].ids, f"Missing anchor: {name}: {link}"
     for name, page in pages.items():
@@ -79,7 +89,6 @@ def validate():
         assert {link['data-config-link'] for link in page.platform_links} == {'bookingUrl', 'feedbackUrl'}, f"Missing configurable links: {name}"
         for link in page.platform_links:
             assert not link.get('href') and link.get('aria-disabled') == 'true', f"Link must be initialized from config.js: {name}"
-    referenced_images = set()
     for sheet in (name for name in FILES if name.endswith(".css")):
         css = (ROOT / sheet).read_text(encoding="utf-8")
         for url in re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", css):
@@ -145,5 +154,5 @@ if __name__ == "__main__":
         manifest = validate()
         if not args.check:
             package(manifest)
-    except (AssertionError, OSError, ValueError) as error:
+    except (AssertionError, OSError, ValueError, ElementTree.ParseError) as error:
         parser.exit(1, f"Release check failed: {error}\n")

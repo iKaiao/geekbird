@@ -1,4 +1,4 @@
-# 极客鸟 GeekBird
+# 极客鸟 · 志愿电脑维修
 
 官网 [geekbird.org](https://geekbird.org/) 由 Cloudflare Pages 从本仓库发布。GitHub Pages 使用同一套静态页面，预约和反馈都直达外部表单。
 
@@ -17,7 +17,7 @@
 
 ## Cloudflare 管理后台
 
-后台不在公开导航中展示，页面和配置接口都需要密码验证。可在浏览器中修改 QQ 和预约链接，无需 SSH 或自己的服务器。配置保存在 Cloudflare KV，重新部署不会覆盖。
+后台不在公开导航中展示，页面和配置接口都需要密码验证。可在浏览器中修改 QQ、预约和反馈链接。配置保存在 Cloudflare KV，重新部署不会覆盖。
 
 ### 1. 创建 Pages 项目
 
@@ -48,7 +48,7 @@
 
 ### 3. 创建并绑定 KV 存储
 
-KV 用来保存 QQ 和预约链接，与管理密码是两个独立设置，两者都需要配置。
+KV 用来保存 QQ、预约和反馈链接，与管理密码是两个独立设置，两者都需要配置。
 
 1. 在 Cloudflare 左侧进入 **Storage & Databases（存储和数据库）→ Workers KV**。
 2. 点击 **Create namespace（创建命名空间）**，名称填写 `geekbird-settings`，确认创建。
@@ -65,6 +65,7 @@ KV 用来保存 QQ 和预约链接，与管理密码是两个独立设置，两�
 
 - **联系 QQ**：填写 5–15 位数字，不能以 0 开头；留空显示“QQ 号暂未公布”。
 - **预约链接**：填写外部预约平台的完整 `http://` 或 `https://` 链接；留空暂停预约入口。
+- **反馈链接**：填写外部反馈表单的完整地址，留空暂停反馈入口。
 - 点击 **保存设置**，看到成功提示后，稍后刷新公开网站验证。KV 全球同步通常需要约 1 分钟，部分地区可能更久。
 
 首次保存前沿用源码 `config.js` 的默认值；首次保存后以 KV 配置为准，更新网站不会覆盖。后台地址可收藏，不在公开页面添加入口。建议使用个人浏览器或独立隐私窗口；浏览器会暂存登录信息，使用完关闭整个隐私窗口。
@@ -88,9 +89,9 @@ KV 用来保存 QQ 和预约链接，与管理密码是两个独立设置，两�
 
 ## 页面与预约
 
-- `/`：首页，黑色羽毛主视觉、组织故事与服务入口。
-- `/service/`：维修服务、服务范围与原则。
-- `/booking/`：建筑光井预约大界面。**只有点击“开始预约”，才前往外部预约平台。**
+- `/`：首页，志愿维修、常见故障、团队介绍和常见问题。
+- `/service/`：按故障现象查找六类服务与预约前准备事项，可通过锚点直达项目。
+- `/booking/`：预约准备清单，点击「开始预约」进入外部表单。
 
 其他预约入口直接打开问卷星预约表单，服务反馈按钮直接打开反馈表单。旧 `/booking/` 页面保留兼容，不再作为必经入口；本站不收集或提交表单数据。
 
@@ -100,7 +101,7 @@ KV 用来保存 QQ 和预约链接，与管理密码是两个独立设置，两�
 geekbird/
 ├── index.html                 首页
 ├── service/index.html         服务页
-├── booking/index.html         预约首屏
+├── booking/index.html         预约准备清单
 ├── _config.yml                GitHub Pages 静态发布范围
 ├── 404.html                   两套部署共用的错误页
 ├── robots.txt                 搜索引擎抓取规则
@@ -110,19 +111,20 @@ geekbird/
 │   ├── admin.html             管理页面，构建时内嵌于 Worker
 │   └── worker.js              密码验证、配置读取与保存
 ├── assets/
-│   ├── app.js                 导航配置、联系与页面动效
+│   ├── app.js                 链接配置、移动导航、联系窗口与服务定位
 │   ├── style.css              统一视觉及响应式样式
 │   ├── fonts/                 本地中文 / 英文字体、子集样式与许可
-│   ├── logo.svg               网页使用的 Logo
-│   └── images/                三组桌面 / 手机 WebP，共六张
-├── design/                    设计源文件，不部署
+│   ├── logo.svg               衔着螺丝刀的蓝燕子标志
+│   ├── icons.svg              导航与操作图标
+│   └── images/                首页全景、设备图集和志愿者插画，发布清单只包含这三张 WebP
+├── design/                    历史设计资料，不部署
 │   ├── brand/                 原始 Logo
-│   ├── originals/             正式图片原始 PNG
-│   ├── references/            用户提供的三张网站效果图
-│   └── previews/              桌面、手机实际页面截图
+│   ├── originals/             历史图片原始 PNG
+│   ├── references/            旧版参考图
+│   └── previews/              历史页面截图
 ├── docs/
 │   ├── cloudflare.md          Cloudflare Pages 部署与后台管理
-│   ├── copywriting.md         全站文案、字体层级与维护方式
+│   ├── copywriting.md         页面内容与维护方式
 │   ├── deployment.md          发布、检查、回滚与维护说明
 │   └── image-prompts.md       生图提示、来源映射与替换方式
 ├── deploy/nginx.conf          与现有 54321 端口匹配的 Nginx 示例
@@ -132,7 +134,7 @@ geekbird/
 │   └── subset_fonts.py        文案修改后的字体子集更新工具
 ├── tests/cloudflare.test.mjs   后台权限与配置接口测试
 ├── dist/                      生成的交付文件，不纳入版本管理
-│   ├── cloudflare/            Pages 构建输出，共 24 个文件
+│   ├── cloudflare/            Pages 构建输出，包含静态站点与 Worker
 │   ├── geekbird-cloudflare-pages.zip  Pages 专用部署包
 │   ├── cloudflare-manifest.json      Pages 文件 SHA-256 清单
 │   ├── cloudflare-SHA256SUMS         Pages 压缩包与清单校验值
@@ -150,7 +152,7 @@ Cloudflare 部署后通过管理页修改以下配置。根目录 [config.js](co
 - `feedbackUrl`：外部反馈表单的 HTTP(S) 链接。
 - `emergencyQQ`：联系 QQ 号，保留字符串形式。
 
-QQ、预约和反馈链接是公开配置，管理密码只保存在 Cloudflare Secret 中。所有页面通过 `data-config-link` 声明配置键，`assets/app.js` 统一读取 `/config.js` 并绑定地址；留空或无效时只禁用对应入口并显示提示。右下角联系入口使用同一份配置。
+QQ、预约和反馈链接是公开配置，管理密码只保存在 Cloudflare Secret 中。所有页面通过 `data-config-link` 声明配置键，`assets/app.js` 统一读取 `/config.js` 并绑定地址；留空或无效时只禁用对应入口并显示提示。「联系志愿者」窗口读取同一份配置，支持复制 QQ 号。
 
 兼容旧后台记录：仅缺少 `feedbackUrl` 时读取源码默认值；已保存的自定义地址或空字符串不会被覆盖。保存接口要求提交全部三个字段，旧管理页需刷新后再保存。
 

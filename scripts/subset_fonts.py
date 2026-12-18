@@ -36,8 +36,8 @@ def main():
     css_parts = []
     # Request all weights together so Google serves one variable WOFF2 per family.
     for family, slug, weights, chars, license_folder in [
-        ('Noto Sans SC', 'noto-sans-sc', '300;400;500', chinese, 'notosanssc'),
-        ('Manrope', 'manrope', '400;500;600', latin, 'manrope'),
+        ('Noto Sans SC', 'noto-sans-sc', '400;500;600;700;800;900', chinese, 'notosanssc'),
+        ('Manrope', 'manrope', '400;500;600;700;800', latin, 'manrope'),
     ]:
         query = urlencode({'family': family + ':wght@' + weights, 'display': 'swap', 'text': chars})
         css = fetch('https://fonts.googleapis.com/css2?' + query).decode()

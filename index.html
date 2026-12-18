@@ -3,118 +3,165 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#080a0b">
-    <meta name="description" content="极客鸟 GeekBird，一个志愿电脑维修组织。修复一台电脑，接续一段日常。让熟悉的设备继续陪你向前。">
+    <meta name="theme-color" content="#ffffff">
+    <title>极客鸟 · 志愿电脑维修</title>
+    <meta name="description" content="极客鸟志愿者帮你排查电脑故障，提供系统与软件、硬件检测、清灰散热、网络与外设等维修服务。查看服务范围，预约维修或联系志愿者。">
     <link rel="canonical" href="https://geekbird.org/">
-    <title>极客鸟 GeekBird · 志愿电脑维修</title>
-    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
-    <link rel="preload" href="./assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" media="(max-width: 650px)" href="./assets/images/feathers-mobile.webp?v=3" fetchpriority="high">
-    <link rel="preload" as="image" media="(min-width: 651px)" href="./assets/images/feathers.webp?v=3" fetchpriority="high">
-    <link rel="stylesheet" href="./assets/fonts/fonts.css?v=20261218">
-    <link rel="stylesheet" href="./assets/style.css?v=20261218">
+    <meta property="og:title" content="极客鸟 · 志愿电脑维修">
+    <meta property="og:description" content="极客鸟志愿者帮你排查电脑故障，提供系统与软件、硬件检测、清灰散热、网络与外设等维修服务。查看服务范围，预约维修或联系志愿者。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://geekbird.org/">
+    <meta property="og:image" content="https://geekbird.org/assets/images/sky-workshop.webp">
+    <meta property="og:image:alt" content="衔着螺丝刀的蓝色小燕子停在笔记本电脑上">
+    <link rel="icon" href="./assets/logo.svg?v=sky1" type="image/svg+xml">
+    <link rel="preload" as="image" href="./assets/images/sky-workshop.webp" fetchpriority="high">
+    <link rel="stylesheet" href="./assets/fonts/fonts.css?v=sky1">
+    <link rel="stylesheet" href="./assets/style.css?v=sky1">
     <script defer src="./config.js"></script>
-    <script defer src="./assets/app.js?v=20261218"></script>
+    <script defer src="./assets/app.js?v=sky1"></script>
   </head>
-  <body class="page-home">
+  <body id="top">
     <a class="skip" href="#main">跳至主要内容</a>
-    <header class="header">
-      <a class="brand" href="./" aria-label="极客鸟 GeekBird 首页"><span class="logo"><img src="./assets/logo.svg" alt="" width="736" height="702"></span><span>极客鸟 <b>GeekBird</b></span></a>
-      <nav aria-label="主导航">
-        <a href="./" aria-current="page">首页</a>
-        <a href="./service/">服务</a>
-        <a href="#about">关于</a>
-      </nav>
-      <a class="nav-book" data-config-link="bookingUrl" aria-disabled="true">预约维修 <span aria-hidden="true">↗</span></a>
+    <header class="masthead">
+      <div class="wrap header-row">
+        <a class="brand" href="./" aria-label="极客鸟 首页"><img src="./assets/logo.svg?v=sky1" alt="" width="50" height="40">极客鸟</a>
+        <nav id="nav" aria-label="主导航">
+          <a href="./" aria-current="page">首页</a>
+          <a href="./service/">维修服务</a>
+          <a href="#about">关于我们</a>
+          <a href="#faq">常见问题</a>
+          <a data-config-link="feedbackUrl" aria-disabled="true">服务反馈<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out"></use></svg></a>
+        </nav>
+        <a class="button primary nav-book" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out"></use></svg></a>
+        <button class="menu" type="button" aria-label="展开导航" aria-controls="nav" aria-expanded="false" hidden><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#close"></use></svg></button>
+      </div>
     </header>
     <main id="main">
-      <section class="hero hero-home">
-        <div class="hero-art" aria-hidden="true"></div>
-        <div class="hero-content">
-          <p class="eyebrow">志愿电脑维修<span lang="en">REPAIR WITH CARE</span></p>
-          <h1>旧物新生<br>热爱不止<span class="accent">。</span></h1>
-          <p class="hero-desc">有些陪伴，值得更久一点。<br>我们用技术，让熟悉的设备继续陪你向前。</p>
-          <div class="actions">
-            <a class="button" data-config-link="bookingUrl" aria-disabled="true">预约维修 <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" data-config-link="feedbackUrl" aria-disabled="true">服务反馈 <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="hero-desc" id="booking-status" role="status" hidden></p>
-          <p class="hero-desc" id="feedback-status" role="status" hidden></p>
-          <noscript><p style="font-family:system-ui,sans-serif">请启用 JavaScript 后使用预约与反馈入口。</p></noscript>
-        </div>
-        <div class="edge" aria-hidden="true">
-          REPAIR / PEOPLE / PLANET
-        </div>
-        <div class="hero-bottom">
-          <a href="#about"><span class="circle" aria-hidden="true">↓</span>我们的故事</a>
-          <span>KEEP WHAT MATTERS.</span>
-        </div>
-      </section>
-      <section class="section about" id="about">
-        <div class="section-label">
-          <span>01 / 我们的故事</span>
-          <span>BEHIND EVERY DEVICE, A PERSON.</span>
-        </div>
-        <div class="editorial">
-          <h2 class="reveal">修复一台电脑。<br><span class="muted">接续一段日常。</span></h2>
-          <div class="prose reveal">
-            <p>极客鸟，是一群愿意为电脑问题多花一点时间的志愿者。</p>
-            <p>电脑里装着的，可能是还没写完的论文、做到一半的作品，或一个刚刚开始的计划。一次故障，不该轻易打断这些日常。</p>
-            <p>所以，我们认真听，也耐心修。<br>把问题弄明白，让你用得更安心。</p>
-            <a class="text-link" href="./service/">了解我们能做什么 <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="wordmark" aria-hidden="true">
-          REPAIR. REBIRTH.
-        </div>
-      </section>
-      <section class="section home-services">
-        <div class="section-label">
-          <span>02 / 把日常接回来</span>
-          <span>LESS FRICTION. MORE EVERYDAY LIFE.</span>
-        </div>
-        <div class="editorial">
-          <h2 class="reveal">那些小小的不顺，<br>我们一起理顺。</h2>
-          <div class="service-list">
-            <a href="./service/#software"><small>01</small><h3>系统与软件</h3><span aria-hidden="true">↗</span></a>
-            <a href="./service/#hardware"><small>02</small><h3>硬件与散热</h3><span aria-hidden="true">↗</span></a>
-            <a href="./service/#network"><small>03</small><h3>网络与外设</h3><span aria-hidden="true">↗</span></a>
+      <div class="notices" role="status">
+        <p id="booking-status" hidden></p>
+        <p id="feedback-status" hidden></p>
+        <noscript>请启用 JavaScript 使用预约、反馈和联系功能。</noscript>
+      </div>
+      <section class="sky" aria-labelledby="hero-title">
+        <svg class="circuit" viewBox="0 0 270 160" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="1.6">
+            <path d="M6 108h81l46-46h68l41-41h22"/>
+            <path d="M54 125h43l45-45h34"/>
+            <path d="M8 46h26l21 21h43l47-47"/>
+            <path d="M117 139h31l32-32h34"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="6" cy="108" r="4"/><circle cx="264" cy="21" r="4"/>
+            <circle cx="54" cy="125" r="3"/><circle cx="176" cy="80" r="4"/>
+            <circle cx="8" cy="46" r="3"/><circle cx="145" cy="20" r="3"/>
+            <circle cx="117" cy="139" r="3"/><circle cx="214" cy="107" r="3"/>
+          </g>
+        </svg>
+        <div class="wrap">
+          <div class="intro">
+            <p class="kicker"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#pulse"></use></svg>志愿电脑维修服务</p>
+            <h1 id="hero-title">电脑出问题？<br>我们<span class="emphasis">一起修<svg viewBox="0 0 212 17" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12h49l8-8h75l8 8h54"/><circle cx="202" cy="12" r="4"/></svg>。</span></h1>
+            <p class="lede">无论是系统卡顿，还是风扇响个不停，<br>极客鸟志愿者都会陪你一起找原因。</p>
+            <div class="actions">
+              <a class="button primary" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out"></use></svg></a>
+              <button class="button secondary" type="button" data-contact aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#chat"></use></svg>联系志愿者</button>
+            </div>
           </div>
         </div>
       </section>
-      <section class="section invitation">
-        <p class="eyebrow">STILL PART OF YOUR STORY.</p>
-        <h2 class="reveal">别急着告别。<br><span class="muted">再给它一次机会。</span></h2>
-        <div class="actions">
-          <a class="button" data-config-link="bookingUrl" aria-disabled="true">预约维修 <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" data-config-link="feedbackUrl" aria-disabled="true">服务反馈 <span aria-hidden="true">↗</span></a>
+      <section class="wrap block" id="services" aria-labelledby="service-title">
+        <div class="section-title">
+          <h2 id="service-title">维修服务</h2>
+          <a class="more" href="./service/">查看全部服务 <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#next"></use></svg></a>
         </div>
-        <span class="invitation-aside">熟悉的设备，未完的故事。</span>
+        <div class="cards">
+          <a class="service-card" href="./service/#software">
+            <h3>系统与软件</h3>
+            <p>电脑卡顿、蓝屏、<span>软件打不开</span></p>
+            <span class="card-arrow"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#next"></use></svg></span>
+            <span class="equipment art-0" aria-hidden="true"></span>
+          </a>
+          <a class="service-card" href="./service/#cooling">
+            <h3>清灰与散热</h3>
+            <p>机身发烫、<span>风扇噪音大</span></p>
+            <span class="card-arrow"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#next"></use></svg></span>
+            <span class="equipment art-1" aria-hidden="true"></span>
+          </a>
+          <a class="service-card" href="./service/#network">
+            <h3>网络与外设</h3>
+            <p>连不上网、<span>耳机或鼠标没反应</span></p>
+            <span class="card-arrow"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#next"></use></svg></span>
+            <span class="equipment art-2" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+      <section class="wrap story block" id="about" aria-labelledby="story-title">
+        <img src="./assets/images/volunteers.webp" alt="插画中，两位志愿者正一起检修笔记本电脑的风扇" width="1536" height="1024" loading="lazy">
+        <div>
+          <p class="kicker">关于我们</p>
+          <h2 id="story-title">我们是极客鸟</h2>
+          <p>我们是一群喜欢修电脑的志愿者。电脑突然开不了机时，你惦记的可能是快写完的论文、还在剪的视频，或是多年的照片。</p>
+          <p>所以，动手前我们会先听你说哪里不对劲，确认哪些资料要保留，再和你商量怎么修。你想知道原理，我们也乐意边修边讲。</p>
+          <button class="text-action" type="button" data-contact aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#chat"></use></svg>和我们聊聊</button>
+        </div>
+      </section>
+      <section class="questions block" id="faq" aria-labelledby="faq-title">
+        <div class="wrap faq-inner">
+          <div>
+            <h2 id="faq-title">常见问题</h2>
+            <p>还有疑问？<button class="text-action" type="button" data-contact aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#chat"></use></svg>联系志愿者</button></p>
+          </div>
+          <div class="answers">
+            <details>
+              <summary>不懂电脑，也不知道故障原因，能预约吗？<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#plus"></use></svg></summary>
+              <p>可以。告诉我们你原本想做什么、电脑有什么反应，以及问题从什么时候开始。比起故障名称，这些细节往往更有用。</p>
+            </details>
+            <details>
+              <summary>维修前需要准备什么？<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#plus"></use></svg></summary>
+              <p>请先备份重要文件。笔记本电脑请带上电源适配器，外设有问题时请一起带上对应的设备和连接线。</p>
+            </details>
+            <details>
+              <summary>需要提前买好配件吗？<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#plus"></use></svg></summary>
+              <p>先别急着买。我们可以一起排查原因，确认是否需要更换，再核对配件的型号和费用。</p>
+            </details>
+            <details>
+              <summary>预约表打不开，怎么办？<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#plus"></use></svg></summary>
+              <p>可以通过 QQ 联系志愿者，说明设备情况和遇到的问题。<button class="text-action" type="button" data-contact aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#chat"></use></svg>查看联系 QQ</button></p>
+            </details>
+            <details>
+              <summary>维修后如何反馈？<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#plus"></use></svg></summary>
+              <p>欢迎告诉我们电脑现在的使用情况，或对服务的建议。<a class="text-action" data-config-link="feedbackUrl" aria-disabled="true">填写反馈<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out"></use></svg></a></p>
+            </details>
+          </div>
+        </div>
       </section>
     </main>
     <footer class="footer">
-      <a class="brand" href="./"><span class="logo"><img src="./assets/logo.svg" alt="" width="736" height="702"></span><span>极客鸟 <b>GeekBird</b></span></a>
-      <span>让设备多用一天，让热爱多走一程。</span>
-      <a data-config-link="bookingUrl" aria-disabled="true">预约一次修复 ↗</a>
-      <div class="footer-bottom">
-        <span>GEEKBIRD · VOLUNTEER REPAIR COLLECTIVE</span>
-        <span>REPAIR / PEOPLE / PLANET</span>
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="./" aria-label="极客鸟 首页"><img src="./assets/logo.svg?v=sky1" alt="" width="50" height="40">极客鸟</a>
+            <p>电脑有问题，来找极客鸟。</p>
+          </div>
+          <div class="actions">
+            <a class="button light" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out"></use></svg></a>
+            <a class="button ghost" data-config-link="feedbackUrl" aria-disabled="true">服务反馈<svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out"></use></svg></a>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>© 极客鸟 · geekbird.org</span>
+          <a href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#up"></use></svg></a>
+        </div>
       </div>
     </footer>
-    <details class="contact">
-      <summary>
-        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 10 10 0 0 1-4-.8L3 21l1.5-4.7A8.5 8.5 0 0 1 3 11.5a9 8.5 0 0 1 18 0Z"/>
-          <path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1"/>
-        </svg>
-        联系极客鸟<span aria-hidden="true">＋</span>
-      </summary>
-      <div>
-        <small>和志愿者聊聊 · QQ</small>
-        <p data-qq></p>
-        <button type="button" data-copy-qq>复制 QQ 号 ↗</button>
-        <p class="contact-status" role="status"></p>
-      </div>
-    </details>
+    <dialog id="contact" aria-labelledby="contact-label">
+      <button class="close" type="button" aria-label="关闭联系窗口"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#close"></use></svg></button>
+      <div class="symbol"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#chat"></use></svg></div>
+      <h2 id="contact-label">联系志愿者</h2>
+      <p>在 QQ 里搜索下方号码，添加好友后，告诉我们电脑出了什么问题。</p>
+      <strong class="number" data-qq></strong>
+      <button type="button" class="button primary" data-copy-qq><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#copy"></use></svg>复制 QQ 号</button>
+      <p class="copy-status" role="status"></p>
+    </dialog>
   </body>
 </html>

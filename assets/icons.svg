@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 24 24">
+    <path d="M5 19 18.5 5.5M6.5 5.5h12v12"/>
+  </symbol>
+  <symbol id="next" viewBox="0 0 24 24">
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  </symbol>
+  <symbol id="up" viewBox="0 0 24 24">
+    <path d="M12 21V4m-7 7 7-7 7 7"/>
+  </symbol>
+  <symbol id="plus" viewBox="0 0 24 24">
+    <path d="M4 12h16M12 4v16"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="m5 5 14 14M19 5 5 19"/>
+  </symbol>
+  <symbol id="menu" viewBox="0 0 24 24">
+    <path d="M3 5h18M3 12h18M3 19h18"/>
+  </symbol>
+  <symbol id="chat" viewBox="0 0 24 24">
+    <path d="M12 21c5.4 0 10-4 10-9S17.4 3 12 3 2 7 2 12c0 2.1.8 4 2.2 5.5L3 21.6l5-1.4c1.2.5 2.6.8 4 .8Z"/>
+    <path stroke-width="2.7" d="M7.8 12h.01M12 12h.01M16.2 12h.01"/>
+  </symbol>
+  <symbol id="pulse" viewBox="0 0 24 24">
+    <rect x="1.5" y="3" width="21" height="15" rx="3"/>
+    <path d="M5 11h3l2.2-4 3.2 7 2-4H19M9 21h6"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24">
+    <path d="m4 12 5 5L20 6"/>
+  </symbol>
+  <symbol id="copy" viewBox="0 0 24 24">
+    <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+  </symbol>
+</svg>

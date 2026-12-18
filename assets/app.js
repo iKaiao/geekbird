@@ -1,69 +1,121 @@
 (() => {
   'use strict';
+
   const config = window.GEEKBIRD_CONFIG || {};
-  const qq = String(config.emergencyQQ || '');
-  const hasQQ = /^[1-9]\d{4,14}$/.test(qq);
-  function bindLinks(key, label, statusSelector) {
-    let href = '';
+
+  function externalUrl(value) {
+    if (typeof value !== 'string' || !value || value.length > 4096 || /\s/.test(value)) return null;
     try {
-      const value = config[key];
       const url = new URL(value);
-      if (typeof value === 'string' && value.length <= 4096 && !/\s/.test(value.trim()) &&
-          ['http:', 'https:'].includes(url.protocol) && url.origin !== location.origin &&
-          !['geekbird.org', 'www.geekbird.org'].includes(url.hostname) &&
-          !url.username && !url.password) href = url.href;
-    } catch { /* Invalid configuration is handled below. */ }
-    const message = `${label}入口暂未开放${hasQQ ? '，可以先通过 QQ 联系我们' : ''}。`;
-    document.querySelectorAll(`[data-config-link="${key}"]`).forEach(link => {
+      if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null;
+      if (url.origin === location.origin || ['geekbird.org', 'www.geekbird.org', 'localhost', '127.0.0.1', '47.120.64.37'].includes(url.hostname)) return null;
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
+
+  function setLinks(key, statusId, message) {
+    const href = externalUrl(config[key]);
+    for (const link of document.querySelectorAll('[data-config-link="' + key + '"]')) {
       if (href) {
         link.href = href;
         link.removeAttribute('aria-disabled');
-        link.removeAttribute('title');
       } else {
         link.removeAttribute('href');
         link.setAttribute('aria-disabled', 'true');
-        link.setAttribute('title', message);
+        link.title = message;
       }
-    });
-    const status = document.querySelector(statusSelector);
+    }
+    const status = document.querySelector(statusId);
     if (status) {
       status.hidden = Boolean(href);
       status.textContent = href ? '' : message;
     }
   }
-  bindLinks('bookingUrl', '预约', '#booking-status');
-  bindLinks('feedbackUrl', '反馈', '#feedback-status');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const contact = document.querySelector('.contact');
-  document.querySelector('[data-qq]').textContent = hasQQ ? qq : 'QQ 号暂未公布';
-  const copyQQ = document.querySelector('[data-copy-qq]');
-  copyQQ.disabled = !hasQQ;
-  copyQQ.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(qq); document.querySelector('.contact-status').textContent = 'QQ 号已复制，添加好友后说说设备的情况吧。'; }
-    catch { document.querySelector('.contact-status').textContent = '请长按或选中上方 QQ 号手动复制。'; }
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && contact.open) { contact.open = false; contact.querySelector('summary').focus(); } });
-  document.addEventListener('click', e => { if (!contact.contains(e.target)) contact.open = false; });
-  if ('IntersectionObserver' in window && !reduced.matches) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.remove('pending'); observer.unobserve(entry.target); }
-    }), {threshold: .08});
-    document.querySelectorAll('.reveal').forEach(el => { el.classList.add('pending'); observer.observe(el); });
-    reduced.addEventListener('change', () => { if (reduced.matches) { document.querySelectorAll('.pending').forEach(el => el.classList.remove('pending')); observer.disconnect(); } });
-  }
-  const home = document.querySelector('.hero-home');
-  if (home) {
-    home.addEventListener('pointermove', e => {
-      if (reduced.matches || e.pointerType !== 'mouse') return;
-      home.style.setProperty('--mx', `${(e.clientX / innerWidth - .5) * 9}px`);
-      home.style.setProperty('--my', `${(e.clientY / innerHeight - .5) * 7}px`);
+
+  setLinks('bookingUrl', '#booking-status', '预约入口暂未开放，可以联系志愿者咨询。');
+  setLinks('feedbackUrl', '#feedback-status', '反馈入口暂未开放。');
+
+  const menu = document.querySelector('.menu');
+  const nav = document.querySelector('#nav');
+  if (menu && nav) {
+    function toggle(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+      nav.classList.toggle('expanded', open);
+    }
+    menu.hidden = false;
+    nav.classList.add('collapsible');
+    menu.addEventListener('click', () => {
+      const open = !nav.classList.contains('expanded');
+      toggle(open);
+      if (open) nav.querySelector('a[href]').focus();
     });
-    home.addEventListener('pointerleave', () => { home.style.setProperty('--mx','0px'); home.style.setProperty('--my','0px'); });
-    let scheduled = false;
-    window.addEventListener('scroll', () => {
-      if (scheduled || reduced.matches) return;
-      scheduled = true;
-      requestAnimationFrame(() => { home.style.setProperty('--zoom', 1.015 + Math.min(scrollY / home.offsetHeight,1) * .065); scheduled = false; });
-    }, {passive:true});
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target)) toggle(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('expanded')) {
+        toggle(false);
+        menu.focus();
+      }
+    });
+    document.addEventListener('focusin', event => {
+      if (!menu.contains(event.target) && !nav.contains(event.target)) toggle(false);
+    });
+  }
+
+  const dialog = document.querySelector('#contact');
+  if (dialog) {
+    const number = dialog.querySelector('[data-qq]');
+    const copy = dialog.querySelector('[data-copy-qq]');
+    const status = dialog.querySelector('.copy-status');
+    const available = /^[1-9]\d{4,14}$/.test(config.emergencyQQ);
+    number.textContent = available ? config.emergencyQQ : 'QQ 号暂未公布';
+    copy.hidden = !available;
+    dialog.querySelector('p').hidden = !available;
+
+    for (const trigger of document.querySelectorAll('[data-contact]')) {
+      trigger.addEventListener('click', () => {
+        status.textContent = '';
+        dialog.showModal();
+      });
+    }
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(number.textContent);
+        status.textContent = '已复制，可以到 QQ 搜索了。';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(number);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = '请手动复制选中的 QQ 号。';
+      }
+    });
+  }
+
+  // A direct link to a service should show the matching advice immediately.
+  const firstService = document.querySelector('.service-detail');
+  if (firstService) {
+    function showService() {
+      const service = document.getElementById(location.hash.slice(1));
+      if (!service?.classList.contains('service-detail')) return;
+      if (firstService !== service) firstService.open = false;
+      service.open = true;
+      service.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+    showService();
+    window.addEventListener('hashchange', showService);
   }
 })();

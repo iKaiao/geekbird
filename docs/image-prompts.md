@@ -1,90 +1,44 @@
-# 极客鸟 GeekBird｜正式图片生成指南
+# 极客鸟官网插画
 
-**三张正式主视觉已接入（2026-09-19）。** 以下提示词留存供后续迭代。首页羽毛、服务页山景、预约页建筑光井。页面中的标题、Logo、导航、按钮和英文标注均由代码渲染，**图片中不要生成任何文字或 UI**。
+本版三张插画均由 OpenAI 内置图像生成工具（image_gen）生成，随后导出为 WebP。网页的[蓝燕子标志](../assets/logo.svg)用 SVG 单独绘制，与首页衔着螺丝刀的燕子呼应。标题和按钮由 HTML 排版。
 
-当前 `assets/images/` 已替换为正式生成图的 WebP，并增加手机专用裁切。原始 PNG 和原有网页效果图均保留在`design/originals/`（正式原图）与 `design/references/`（原始效果图）目录。
-
-| 原始文件（design/originals/） | 网页素材 | 处理 |
+| 文件 | 尺寸 | 用法 |
 | --- | --- | --- |
-| ChatGPT Image 2026年9月19日 14_24_44.png | feathers.webp / feathers-mobile.webp | 桌面保留全图；手机裁取右侧羽毛 |
-| ChatGPT Image 2026年9月19日 14_32_15.png | landscape.webp / landscape-mobile.webp | 水平镜像，将设备置于右侧；手机裁取鸟与设备 |
-| ChatGPT Image 2026年9月19日 14_32_01.png | architecture.webp / architecture-mobile.webp | 桌面保留全图；手机保留光井、飞鸟和人物 |
+| [sky-workshop.webp](../assets/images/sky-workshop.webp) | 1921 × 819 | 首页电脑与燕子全景。宽屏在左侧天空排字，窄屏将文字移到图上方并保留插画右侧。 |
+| [equipment.webp](../assets/images/equipment.webp) | 1536 × 1024 | 透明图集。每格 512 像素见方，依次为显示器、风扇、路由器、移动硬盘、内存和工具箱。 |
+| [volunteers.webp](../assets/images/volunteers.webp) | 1536 × 1024 | 首页团队介绍和预约准备页。人物是创作的插画角色。 |
 
-六张 WebP 已从原始 PNG 重新导出为质量参数 95 的版本，合计约 1.02 MiB。网页按页面和屏幕宽度加载对应背景，无需同时下载六张。桌面保留原图尺寸，手机保持原有裁切、不缩小分辨率。画质检查和大屏限制见 [图片质量检查](image-quality.md)。
+网页资源清单位于 [scripts/release.py](../scripts/release.py)。更换主图时同步检查首页预加载、分享图片和样式表，更换图集时保持三列两行的排列。历史设计稿与旧图片质量记录见 [design](../design/) 和 [image-quality.md](image-quality.md)。
 
-可安装 Pillow 后运行 `python3 scripts/export_images.py` 重现导出。此工具只在更换图片时使用，Cloudflare 日常构建不依赖 Pillow。若需要无损版本，可另行运行 `python3 scripts/export_images.py --lossless --output-dir dist/images-lossless`，不覆盖正常网页资源。
+## 首页全景
 
-## 统一生成要求
+```text
+Use case: illustration-story. Create one full-bleed ultra-wide panoramic editorial illustration, aspect ratio 2.35:1, for a Chinese volunteer computer repair collective. Artwork only. NO WORDS, NO LETTERS, NO NUMBERS anywhere, NO WEB INTERFACE.
 
-- 三张图属于同一品牌：高端、安静、真实、克制。摄影 / 建筑可视化质量；黑色、炭灰、冷白为主，薄荷青仅为微量细节。
-- 优先生成横向 **3:2，2400 × 1600 或更高**，导出 WebP，建议每张 350–900 KB。当前桌面网页使用完整场景，并由 CSS 完成与左侧文字区域的柔和衔接。
-- **主体集中在画面中间 60% 区域**，重要的鸟、笔记本、光井边缘不要贴边。桌面右侧展示，手机下半屏展示，保留裁切余量。
-- 上传对应效果图作为风格参考时，请告诉模型：只参考摄影主体、材质和光线，不复制文字、网页布局、导航或水印。
-- 如需更精确的手机构图，可另生成 4:5 竖版，沿用对应提示词，只调整机位与留白。当前代码已提供手机专用裁切，也可用独立生成的竖版替换对应 `-mobile.webp`。
+A wonderfully crisp, breezy, sunny late spring day. On the RIGHT half, a large charming plump blue and white swallow with deep ink navy wings, an expressive glossy black eye and tiny yellow feet, in profile facing left, perched atop the screen edge of an open blue-silver laptop. A tiny orange-handled precision screwdriver held horizontally in its beak is the focal visual joke. The bird is clearly drawn and iconic, with a beautiful long forked dark blue tail sweeping up to the right, vivid cobalt head and clean cream-white belly. It has no clothes or glasses. The bird feels curious and capable. The laptop is a beautifully drawn THREE QUARTER FRONT view facing left, with a detailed keyboard without letters, trackpad, and a glossy rich dark blue screen reflecting big white clouds, blue sky. On a pale soft warm wood desk underneath, a vivid yellow-handled screwdriver and a couple small screws in the foreground, a second small green circuit board slanted across the desk, and at the FAR RIGHT a little leafy green plant in a simple off-white ceramic flower pot. Physically plausible perspective, charming shadows. The desk enters from the right and bottom and occupies only the lower right corner of the canvas.
 
-## 01 首页｜黑羽重生
+Background across the entire composition: vast happy pastel pale azure blue sky, some luminous white billowing summery cumulus clouds gathered behind the laptop and especially towards the right, distant sunlit teal green hillside with a few tiny modern cream campus buildings and trees visible along the bottom edge. A few tiny bird silhouettes flying high in the distance. Small leaves rise into the frame at the far left lower corner, a delicate leafy branch frames only the extreme upper right. Mood like a fresh clear morning, delightful, light, welcoming. Rich deep blue outlines of varied weights, elegant clean hand drawn editorial illustration meets Japanese animation background painting, characterful, confident, crisp two-tone cel shading with a hint of fine printed texture. Vibrant cobalt blues, sky blue and leaf greens with small sunflower yellow accents. Rich details, harmonious confident shapes. No photorealism, no 3D.
 
-**文件名：`feathers.webp`** → 覆盖项目根目录下的 `assets/images/feathers.webp`
+CRITICAL LAYOUT: leave the entire LEFT 46% as serene very pale blue OPEN SKY, almost empty, reserved for typography to be added separately later. All objects and the bird must be clustered on the RIGHT. Eyeline of the bird at x=76%, y=24%. The main subject group is large and visually striking, reaching from about 13% to 93% of the canvas height. Laptop spans x=52% to 86%, base fully visible. Wide horizontal framing, head and tail entirely within the frame with breathing room above the bird. Keep the desk edge on the right half, tapering down towards the bottom at center. On the left hills and tiny distant buildings only in bottom 12% of frame. Sky all the way to every top corner. No gradient white fades, no artificial frame, no logo or brand, no text or UI elements.
+```
 
-**完整提示词：**
+## 维修设备图集
 
-为一个高端志愿技术组织创作一张纯摄影式品牌主视觉，主体是一组交叠、舒展的真实黑色鸟羽微距。不是整只鸟，不是鸟标志，不是电脑或产品。羽毛由右上向左下形成有秩序的斜向构图，三至五片主羽有自然的前后层次，弧线舒展而克制。主羽集中在画面中央偏右，羽端完整，四周有充足可裁切空间。背景接近纯黑 #080A0B，左侧与边缘渐渐融入真实的黑暗，不能出现硬边。
+```text
+Use case: illustration-story. Make a transparent production sprite sheet of SIX illustrated computer repair icons, arranged in a strict regular grid of 3 equal columns and 2 equal rows. Landscape canvas 3:2, no text, no background or plate, no grid lines, no label, no stickers. Centers at 16.67%, 50%, 83.33% across and 25% and 75% down. Each icon group fully isolated, same visual size, contained inside the central 78 percent of its own equal square cell, generous clear gutter on all sides. Subtle small grounding shadows are welcome, no other decorations.
+These are individual high-quality illustrated objects from a bright, delightful modern Japanese illustrated tech manual, for a friendly computer repair website. Medium dark navy outlines, confident hand-inked contours, cel shading, precise white highlights, clean silhouettes, a few fine hardware details. Three-quarter perspective from slightly above. Palette blue, turquoise, orange, whites, indigo. Highly legible at small sizes. No gradients around the icons, no frames. No letters or digits or branding or text.
+Each cell must feature exactly the following icon, in this order:
+Top left: a modern silver computer monitor with bright cobalt blue screen, a single large white gear on the screen, tiny navy feet stand.
+Top middle: a square deep sea-teal computer cooling fan with mint turquoise blades, a single little orange-handled silver screwdriver leaning against it.
+Top right: a small warm-white wireless router with two dark antennas and an orange three-arc wifi symbol hovering over its center.
+Bottom left: a vivid violet external hard drive with a short looping USB cable, small yellow folder.
+Bottom middle: long green RAM stick with black chips and gold contacts paired with a silver processor.
+Bottom right: a compact sunny yellow repair toolbox with a dark blue handle, silver wrench sticking out.
+No wording at all. Real alpha transparency outside each object, all six are separated.
+```
 
-采用 100mm 微距镜头，极其精细的羽轴、羽枝和羽小枝纹理。羽毛是真实的角蛋白质感，哑黑中有微弱石墨光泽，不能呈现塑料、金属板或磨砂橡胶质感。冷白色极细轮廓光从右上侧擦过羽毛，让黑色中仍能读出结构。少量薄荷青 #B3E7D5 光粒分布于羽毛的缝隙和远处黑暗中，只有约十余个主要光点，绝大部分非常暗，亮点面积低于画面的 1%，如同非常遥远、微弱的电子信号。粒子不能排成电路图，不能大面积发光。浅景深但主羽纹理清晰，电影级曝光，深黑层次丰富，极少细腻胶片颗粒。
+## 志愿者工作台
 
-视觉气质像高级时尚品牌的黑色材质特写，安静、有生命感、有力量，隐喻修复、重生和热爱的延续。横向 3:2，超高清，真实微距摄影，精确材质，克制的照明，不生成任何排版元素。
-
-**负面提示词：**
-
-文字、汉字、字母、Logo、网页、导航、按钮、水印、边框、整只鸟、鸟头、眼睛、电脑、芯片、电路板、彩色羽毛、孔雀羽毛、霓虹绿、荧光青、大范围发光、闪电、激光、赛博朋克、烟雾、星云、彩虹渐变、亮蓝色背景、塑料质感、金属机械翅膀、卡通、插画、过度锐化、廉价素材图。
-
-**挑图标准：** 第一眼是黑色羽毛的真实纹理，第二眼才注意到微弱青色光点。黑色背景要足够深，羽毛不能成为一团没有细节的黑影。
-
-## 02 服务页｜技术与善意
-
-**文件名：`landscape.webp`** → 覆盖项目根目录下的 `assets/images/landscape.webp`
-
-**完整提示词：**
-
-创作一张安静、极具电影感的建筑与自然环境摄影。一处面向辽阔山脉的现代混凝土露台，远处的山峦由近到远呈现三至四层石墨灰、蓝灰和雾灰色轮廓，天空是清晨极浅的冷灰白，地平线带极淡的奶油色自然光，只占很小比例，没有艳丽日出或金色大片。场景不需要人物。
-
-画面下半部偏右是一道深灰色、细腻粗粝的混凝土矮墙，墙顶从左下向右上延伸，具有清晰建筑秩序和自然的细孔、风化纹理。墙上中央位置停着一只真实的小型灰黑色鸟，侧身站立，身体放松，双脚自然抓住墙沿，比例真实，羽毛细节精确。鸟旁边偏右放一台没有任何品牌标志的哑黑色薄笔记本，屏幕半开约 105 度，从侧后方观察，不显示屏幕内容。笔记本是生活中安静的物件，不是商业广告主角，不能发光，不能占据整幅画面。小鸟和笔记本之间留有呼吸空间。两者集中在画面中部区域，不要靠近最右边，以便适应手机裁切。
-
-相机采用 50mm 镜头，视平线略低于鸟的眼睛，露台和远山形成清楚的前中后景，柔和自然漫射光，真实接触阴影，细腻的建筑摄影质感。色彩低饱和、冷白与浅灰主导，自然黑与石材灰构成稳重结构。画面像建筑事务所的文化品牌大片，有开放、连接、善意、可持续的气质，不要维修店广告感。横向 3:2，超高清摄影，整幅画面没有任何文字、Logo 或网页元素。
-
-**负面提示词：**
-
-文字、标志、苹果 Logo、电脑品牌、网页、按钮、水印、产品广告、维修工具堆积、维修店、科技办公室、漂浮界面、霓虹、电子电路、游戏笔记本、RGB 灯、屏幕发光、夸张夕阳、橙紫渐变天空、过饱和山脉、奇幻山峰、巨大鸟、额外翅膀、畸形鸟脚、卡通鸟、过多动物、塑料混凝土、商业图库微笑人物。
-
-**挑图标准：** 场景的自然与安静优先于电脑；鸟和笔记本都有真实的落地感。墙沿、鸟脚与电脑底部不能互相穿插。天空能自然衔接网页的浅石灰背景。
-
-## 03 预约页｜走向光中
-
-**文件名：`architecture.webp`** → 覆盖项目根目录下的 `assets/images/architecture.webp`
-
-**完整提示词：**
-
-创作一张具有建筑摄影真实感的深色混凝土空间。一个巨大、厚重、雕塑般的炭灰色混凝土结构形成弧形天井开口，相机位于建筑内部的阴影中，向右上方看见一个横向椭圆形、略带透视倾斜的开口。建筑不是普通门洞，也不是科幻隧道；弧形结构应该有合理的结构厚度、连续的曲面和沉静的几何秩序，如同极简当代美术馆或纪念性文化空间。
-
-画面左侧与上方是接近 #101615 的深炭灰阴影，保留非常微妙的混凝土纹理，右侧和中部是开口带入的冷白自然光。开口内部明亮但不过曝到失去边缘，墙面由白灰过渡到深石墨灰，地面只有克制的漫反射，不要镜面地板。右上主光区占画面的约三分之一，与深色结构形成强烈但安静的明暗关系。
-
-一只真实的小鸟正飞过开口的明亮区域，双翼自然展开，羽毛有准确结构，保持小尺度，占画面宽度的 8% 至 12%，位于中间偏上，不能遮住整个光井。可在光井底部中间偏右放一个非常小的背影人物作为尺度参照，穿黑灰色日常服装，站立望向光，人物高度不超过画面的 18%，不要看向镜头，不表现具体身份。人物是可选元素，重点始终是空间、光与飞鸟。
-
-35mm 建筑摄影镜头，垂直线控制准确，宏大留黑，清晰的结构边缘，低饱和、自然黑、炭灰和冷白，没有彩色灯光。气质安静、庄重、有人文温度，隐喻一次修复让人与更大的未来重新连接。真实物理光照与混凝土材质，顶级建筑可视化和电影摄影质感，横向 3:2，超高清，不含任何文字、Logo、导航或界面。
-
-**负面提示词：**
-
-文字、排版、Logo、网页、按钮、水印、科幻飞船、宇宙、赛博朋克、蓝色霓虹、发光电路、隧道光圈、门户特效、夸张体积光束、浓雾、宗教符号、废墟、恐怖、阴森监狱、拥挤人群、机器人、巨大鸟、畸形翅膀、塑料墙壁、光滑金属墙壁、大理石奢华大厅、镜面反射地面、过度曝光、低清晰度。
-
-**挑图标准：** 先看见建筑和柔和白光，再看见飞鸟与人物。必须保留空间的压暗部分；人物只作参照，不能成为肖像。鸟的位置要在中央裁切区域内。
-
-## 替换与校准
-
-1. 生成后，保留高清原图在站点之外，导出上述三个同名 WebP 并覆盖项目根目录下的 `assets/images/` 中对应文件。
-2. 无需修改 HTML。刷新后查看 1440px 桌面和 390px 手机视口，确认鸟、光井和笔记本未被裁出画面。
-3. 新图构图如与占位图不同，在 `assets/style.css` 中调整对应 `.hero-home .hero-art`、`.hero-service .hero-art`、`.hero-booking .hero-art` 的 `background-position` / `background-size`。手机构图在 `@media(max-width:650px)` 中单独调整。
-4. 网页已用透明遮罩完成左文右图衔接，请不要在生成图里额外放文字或绘制按钮。本轮已按正式图精调遮罩位置和曝光。后续换图时请同步检查 `-mobile.webp` 与 CSS 中的资源版本号。
-
-## 项目路径
-
-本文件位于 `docs/`，文中 `assets/`、`design/` 和 `config.js` 路径均相对于项目根目录。原图与效果图不进入部署包。预约页保留建筑主视觉，“开始预约”使用外部平台链接，不包含站内表单。
+```text
+Use case: illustration-story. Create a companion illustration for the About section of a volunteer computer repair team's website. Only an illustration, no text or website interface. Landscape 3:2. Keep the same clean, sunny Japanese cel illustration direction as a bright cheerful summer campus scene. Strong, precise, varied ink-blue contour lines, fine material details, confident flat shadow shapes, luminous azure highlights, warm white sunlit workshop and fresh leafy greens, joyful but not childish. A candid storytelling moment at a repair workshop, medium shot slightly elevated from across the workbench. Two friendly adult Chinese engineering volunteers in their twenties, one young man in cobalt blue T-shirt wearing thin dark round glasses with slightly messy short black hair and one young woman in an ivory T-shirt with black hair tied up in a casual ponytail, sitting next to each other. They lean over the same OPENED BOTTOM of a laptop flat on a pale oak bench, a clear view of its motherboard and round fan. The young woman on the right is carefully using a yellow precision screwdriver on the fan with one hand, the man on the left is looking at the fan and smiling, resting his forearms on the edge of the table. Natural gestures, convincing hands and plausible machine parts. Both people's eyes directed at the repair instead of viewer. A blue tray of small screws and tools in the foreground. Sunny window with green trees, blue sky and soft clouds behind, simple neat shelving with a spare laptop and a potted green plant in the right background. Keep the two faces, hands and computer large and the main focal points. Warmth, concentration, collaboration. Full bleed art, no borders, no human text, no lettering, no brand marks, no logos, no speech bubbles, no watermarks. Original characters.
+```

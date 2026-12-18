@@ -3,125 +3,156 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#e6e5e1">
-    <meta name="description" content="了解极客鸟的志愿电脑维修服务：系统与软件、硬件检测、数据迁移、清灰散热、网络与外设。不用懂术语，说说哪里不对劲。">
+    <meta name="theme-color" content="#ffffff">
+    <title>维修服务 · 极客鸟</title>
+    <meta name="description" content="电脑开不了机、频繁蓝屏、风扇一直响？按症状了解极客鸟的六类志愿电脑维修服务，查看预约前准备事项。">
     <link rel="canonical" href="https://geekbird.org/service/">
-    <title>维修服务 · 极客鸟 GeekBird</title>
-    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-    <link rel="preload" href="../assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" media="(max-width: 650px)" href="../assets/images/landscape-mobile.webp?v=3" fetchpriority="high">
-    <link rel="preload" as="image" media="(min-width: 651px)" href="../assets/images/landscape.webp?v=3" fetchpriority="high">
-    <link rel="stylesheet" href="../assets/fonts/fonts.css?v=20261218">
-    <link rel="stylesheet" href="../assets/style.css?v=20261218">
+    <meta property="og:title" content="维修服务 · 极客鸟">
+    <meta property="og:description" content="电脑开不了机、频繁蓝屏、风扇一直响？按症状了解极客鸟的六类志愿电脑维修服务，查看预约前准备事项。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://geekbird.org/service/">
+    <meta property="og:image" content="https://geekbird.org/assets/images/sky-workshop.webp">
+    <meta property="og:image:alt" content="衔着螺丝刀的蓝色小燕子停在笔记本电脑上">
+    <link rel="icon" href="../assets/logo.svg?v=sky1" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/fonts/fonts.css?v=sky1">
+    <link rel="stylesheet" href="../assets/style.css?v=sky1">
     <script defer src="../config.js"></script>
-    <script defer src="../assets/app.js?v=20261218"></script>
+    <script defer src="../assets/app.js?v=sky1"></script>
   </head>
-  <body class="page-service">
+  <body id="top">
     <a class="skip" href="#main">跳至主要内容</a>
-    <header class="header">
-      <a class="brand" href="../" aria-label="极客鸟 GeekBird 首页"><span class="logo"><img src="../assets/logo.svg" alt="" width="736" height="702"></span><span>极客鸟 <b>GeekBird</b></span></a>
-      <nav aria-label="主导航">
-        <a href="../">首页</a>
-        <a href="../service/" aria-current="page">服务</a>
-        <a href="../#about">关于</a>
-      </nav>
-      <a class="nav-book" data-config-link="bookingUrl" aria-disabled="true">预约维修 <span aria-hidden="true">↗</span></a>
+    <header class="masthead">
+      <div class="wrap header-row">
+        <a class="brand" href="../" aria-label="极客鸟 首页"><img src="../assets/logo.svg?v=sky1" alt="" width="50" height="40">极客鸟</a>
+        <nav id="nav" aria-label="主导航">
+          <a href="../">首页</a>
+          <a href="../service/" aria-current="page">维修服务</a>
+          <a href="../#about">关于我们</a>
+          <a href="../#faq">常见问题</a>
+          <a data-config-link="feedbackUrl" aria-disabled="true">服务反馈<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+        </nav>
+        <a class="button primary nav-book" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+        <button class="menu" type="button" aria-label="展开导航" aria-controls="nav" aria-expanded="false" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"></use></svg><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"></use></svg></button>
+      </div>
     </header>
     <main id="main">
-      <section class="hero hero-service">
-        <div class="hero-art" aria-hidden="true"></div>
-        <div class="hero-content">
-          <p class="eyebrow">维修服务<span lang="en">SHARED KNOWLEDGE</span></p>
-          <h1>技术无界<br>善意有光。</h1>
-          <p class="hero-desc">你不必先懂电脑，才能寻求帮助。<br>从一个说不清的小问题开始，我们陪你找原因。</p>
+      <div class="notices" role="status">
+        <p id="booking-status" hidden></p>
+        <p id="feedback-status" hidden></p>
+        <noscript>请启用 JavaScript 使用预约、反馈和联系功能。</noscript>
+      </div>
+      <div class="wrap directory block">
+        <div class="overview">
+          <a class="back" href="../"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#next"></use></svg>返回首页</a>
+          <h1>维修服务</h1>
+          <p>选择与你遇到的情况最接近的一项，看看我们能帮什么忙、预约前可以做哪些准备。</p>
           <div class="actions">
-            <a class="button" data-config-link="bookingUrl" aria-disabled="true">预约维修 <span aria-hidden="true">↗</span></a>
-            <a class="button button-secondary" data-config-link="feedbackUrl" aria-disabled="true">服务反馈 <span aria-hidden="true">↗</span></a>
+            <a class="button primary" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+            <button class="button secondary" type="button" data-contact aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chat"></use></svg>联系志愿者</button>
           </div>
-          <p class="hero-desc" id="booking-status" role="status" hidden></p>
-          <p class="hero-desc" id="feedback-status" role="status" hidden></p>
-          <noscript><p style="font-family:system-ui,sans-serif">请启用 JavaScript 后使用预约与反馈入口。</p></noscript>
         </div>
-        <div class="edge" aria-hidden="true">
-          OPEN / SHARE / REPAIR
-        </div>
-        <div class="hero-bottom">
-          <a href="#services"><span class="circle" aria-hidden="true">↓</span>查看服务范围</a>
-          <span>KEEP WHAT MATTERS.</span>
-        </div>
-      </section>
-      <section class="section services" id="services">
-        <div class="section-label">
-          <span>01 / 维修服务</span>
-          <span>TELL US WHAT FEELS WRONG.</span>
-        </div>
-        <div class="section-heading">
-          <h2 class="reveal">不用懂术语。<br>说说哪里不对劲。</h2>
-          <p>开不了机、总是卡顿，或只是有点不对劲。<br>你说现象，我们一起找线索。</p>
-        </div>
-        <div class="service-grid">
-          <a id="software" class="service-item reveal" data-config-link="bookingUrl" aria-disabled="true"><div class="item-meta"><span>01</span><span>SOFTWARE</span></div><h3>系统故障 / 软件问题</h3><p>卡顿、蓝屏、软件打不开，一起找出打断日常的原因。</p><span class="item-arrow" aria-hidden="true">↗</span></a>
-          <a id="hardware" class="service-item reveal" data-config-link="bookingUrl" aria-disabled="true"><div class="item-meta"><span>02</span><span>DIAGNOSTICS</span></div><h3>硬件检测 / 故障排查</h3><p>开不了机、频繁重启或出现异响，从检测开始定位问题。</p><span class="item-arrow" aria-hidden="true">↗</span></a>
-          <a class="service-item reveal" data-config-link="bookingUrl" aria-disabled="true"><div class="item-meta"><span>03</span><span>SYSTEM & DATA</span></div><h3>系统安装 / 数据迁移</h3><p>先确认资料与备份，再协助安装系统、迁移常用文件。</p><span class="item-arrow" aria-hidden="true">↗</span></a>
-          <a class="service-item reveal" data-config-link="bookingUrl" aria-disabled="true"><div class="item-meta"><span>04</span><span>MAINTENANCE</span></div><h3>清灰维护 / 散热优化</h3><p>检查积灰、温度与风扇状态，让散热回到应有的节奏。</p><span class="item-arrow" aria-hidden="true">↗</span></a>
-          <a id="network" class="service-item reveal" data-config-link="bookingUrl" aria-disabled="true"><div class="item-meta"><span>05</span><span>CONNECTION</span></div><h3>网络与外设问题</h3><p>连不上网、认不到设备，从连接、驱动和设置逐项排查。</p><span class="item-arrow" aria-hidden="true">↗</span></a>
-          <a class="service-item reveal" data-config-link="bookingUrl" aria-disabled="true"><div class="item-meta"><span>06</span><span>MORE POSSIBILITIES</span></div><h3>其他电脑相关问题</h3><p>说不清问题也没关系。告诉我们遇到了什么，一起看看。</p><span class="item-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-      <section class="section principles">
-        <div class="section-label">
-          <span>02 / 我们的原则</span>
-          <span>REPAIR WITH RESPECT.</span>
-        </div>
-        <div class="principle">
-          <span>01 / REPAIR</span>
-          <h2>能修，<span class="muted">不换。</span></h2>
-          <p>先弄清故障，再讨论方案。值得修的，就多留一份可能。</p>
-        </div>
-        <div class="principle">
-          <span>02 / SHARE</span>
-          <h2>能教，<span class="muted">不藏。</span></h2>
-          <p>把原因和方法讲明白。希望下次遇到问题，你也更有把握。</p>
-        </div>
-        <div class="principle">
-          <span>03 / REUSE</span>
-          <h2>能延续，<span class="muted">就不浪费。</span></h2>
-          <p>让还能工作的设备继续被使用，让陪伴少一点浪费。</p>
-        </div>
-      </section>
-      <section class="section invitation">
-        <p class="eyebrow">A CONVERSATION IS A GOOD START.</p>
-        <h2 class="reveal">说说你的困扰。<br><span class="muted">我们一起找答案。</span></h2>
-        <div class="actions">
-          <a class="button" data-config-link="bookingUrl" aria-disabled="true">预约维修 <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" data-config-link="feedbackUrl" aria-disabled="true">服务反馈 <span aria-hidden="true">↗</span></a>
-        </div>
-        <span class="invitation-aside">从一次认真倾听开始。</span>
-      </section>
+        <section id="services" aria-label="维修项目">
+          <details class="service-detail" id="software" open>
+            <summary>
+              <span class="equipment art-0" aria-hidden="true"></span>
+              <span><strong>系统与软件</strong><span>电脑卡顿、蓝屏、软件打不开</span></span>
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#plus"></use></svg>
+            </summary>
+            <div class="detail-copy">
+              <p>检查系统、驱动和常用软件，排查卡顿、蓝屏、闪退等问题。</p>
+              <p><b>预约前</b>　记下最近安装或更新过的软件，有报错时可以拍张照片。</p>
+              <a class="text-action" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+            </div>
+          </details>
+          <details class="service-detail" id="cooling">
+            <summary>
+              <span class="equipment art-1" aria-hidden="true"></span>
+              <span><strong>清灰与散热</strong><span>机身发烫、风扇噪音大</span></span>
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#plus"></use></svg>
+            </summary>
+            <div class="detail-copy">
+              <p>检查风扇、温度和积灰情况，排查散热问题，必要时协助清灰。</p>
+              <p><b>预约前</b>　留意电脑在运行哪些软件时特别热，风扇的声音有没有变化。</p>
+              <a class="text-action" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+            </div>
+          </details>
+          <details class="service-detail" id="network">
+            <summary>
+              <span class="equipment art-2" aria-hidden="true"></span>
+              <span><strong>网络与外设</strong><span>连不上网、耳机或鼠标没反应</span></span>
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#plus"></use></svg>
+            </summary>
+            <div class="detail-copy">
+              <p>排查 Wi-Fi、蓝牙和接口问题，协助连接打印机、键鼠、耳机等外设。</p>
+              <p><b>预约前</b>　如果方便，请带上出问题的外设和连接线。</p>
+              <a class="text-action" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+            </div>
+          </details>
+          <details class="service-detail" id="data">
+            <summary>
+              <span class="equipment art-3" aria-hidden="true"></span>
+              <span><strong>系统安装与数据迁移</strong><span>换新电脑、系统重装、迁移文件</span></span>
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#plus"></use></svg>
+            </summary>
+            <div class="detail-copy">
+              <p>确认重要资料的备份情况，再协助安装系统、迁移文件和配置常用软件。</p>
+              <p><b>预约前</b>　列出要保留的文件和软件，提前备份重要数据。</p>
+              <a class="text-action" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+            </div>
+          </details>
+          <details class="service-detail" id="hardware">
+            <summary>
+              <span class="equipment art-4" aria-hidden="true"></span>
+              <span><strong>硬件故障排查</strong><span>开不了机、黑屏、频繁重启</span></span>
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#plus"></use></svg>
+            </summary>
+            <div class="detail-copy">
+              <p>检查供电、内存和硬盘等部件，排查无法开机、黑屏或频繁重启的原因。</p>
+              <p><b>预约前</b>　告诉我们开机时指示灯是否亮起、风扇有没有转动。</p>
+              <a class="text-action" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+            </div>
+          </details>
+          <details class="service-detail" id="other">
+            <summary>
+              <span class="equipment art-5" aria-hidden="true"></span>
+              <span><strong>其他电脑问题</strong><span>偶发异常、说不清的故障</span></span>
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#plus"></use></svg>
+            </summary>
+            <div class="detail-copy">
+              <p>不知道问题属于哪一类也没关系。说说上一次正常使用时的情况，一起缩小排查范围。</p>
+              <p><b>预约前</b>　回想问题第一次出现的时间，以及当时正在做的事。</p>
+              <a class="text-action" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+            </div>
+          </details>
+        </section>
+      </div>
     </main>
     <footer class="footer">
-      <a class="brand" href="../"><span class="logo"><img src="../assets/logo.svg" alt="" width="736" height="702"></span><span>极客鸟 <b>GeekBird</b></span></a>
-      <span>让设备多用一天，让热爱多走一程。</span>
-      <a data-config-link="bookingUrl" aria-disabled="true">预约一次修复 ↗</a>
-      <div class="footer-bottom">
-        <span>GEEKBIRD · VOLUNTEER REPAIR COLLECTIVE</span>
-        <span>REPAIR / PEOPLE / PLANET</span>
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <a class="brand" href="../" aria-label="极客鸟 首页"><img src="../assets/logo.svg?v=sky1" alt="" width="50" height="40">极客鸟</a>
+            <p>电脑有问题，来找极客鸟。</p>
+          </div>
+          <div class="actions">
+            <a class="button light" data-config-link="bookingUrl" aria-disabled="true">预约维修<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+            <a class="button ghost" data-config-link="feedbackUrl" aria-disabled="true">服务反馈<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#out"></use></svg></a>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>© 极客鸟 · geekbird.org</span>
+          <a href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#up"></use></svg></a>
+        </div>
       </div>
     </footer>
-    <details class="contact">
-      <summary>
-        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 10 10 0 0 1-4-.8L3 21l1.5-4.7A8.5 8.5 0 0 1 3 11.5a9 8.5 0 0 1 18 0Z"/>
-          <path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1"/>
-        </svg>
-        联系极客鸟<span aria-hidden="true">＋</span>
-      </summary>
-      <div>
-        <small>和志愿者聊聊 · QQ</small>
-        <p data-qq></p>
-        <button type="button" data-copy-qq>复制 QQ 号 ↗</button>
-        <p class="contact-status" role="status"></p>
-      </div>
-    </details>
+    <dialog id="contact" aria-labelledby="contact-label">
+      <button class="close" type="button" aria-label="关闭联系窗口"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"></use></svg></button>
+      <div class="symbol"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chat"></use></svg></div>
+      <h2 id="contact-label">联系志愿者</h2>
+      <p>在 QQ 里搜索下方号码，添加好友后，告诉我们电脑出了什么问题。</p>
+      <strong class="number" data-qq></strong>
+      <button type="button" class="button primary" data-copy-qq><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#copy"></use></svg>复制 QQ 号</button>
+      <p class="copy-status" role="status"></p>
+    </dialog>
   </body>
 </html>

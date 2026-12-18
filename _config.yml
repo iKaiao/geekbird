@@ -9,3 +9,9 @@ exclude:
   - scripts
   - server
   - tests
+  - assets/images/architecture-mobile.webp
+  - assets/images/architecture.webp
+  - assets/images/feathers-mobile.webp
+  - assets/images/feathers.webp
+  - assets/images/landscape-mobile.webp
+  - assets/images/landscape.webp

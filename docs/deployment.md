@@ -22,7 +22,7 @@
 python3 scripts/release.py
 ```
 
-输出 `dist/geekbird-site.tar.gz`、`dist/manifest.json`、`dist/SHA256SUMS`。压缩包解开后是 `public/`，共 21 个文件。每次修改配置、页面或图片后重新打包。新增中文文案时，先运行 `python3 scripts/subset_fonts.py` 更新本地字体子集；字体许可文件随包分发。只有格式整理或文件相同的重复打包会得到相同的校验值。
+输出 `dist/geekbird-site.tar.gz`、`dist/manifest.json`、`dist/SHA256SUMS`。压缩包解开后是 `public/`，文件列表见 `dist/manifest.json`。每次修改配置、页面或图片后重新打包。新增中文文案时，先运行 `python3 scripts/subset_fonts.py` 更新本地字体子集；字体许可文件随包分发。只有格式整理或文件相同的重复打包会得到相同的校验值。
 
 上传到服务器的临时接收目录：
 
@@ -97,7 +97,7 @@ curl -I http://47.120.64.37:54321/
 curl -I http://47.120.64.37:54321/service/
 curl -I http://47.120.64.37:54321/booking/
 curl -I http://47.120.64.37:54321/config.js
-curl -I http://47.120.64.37:54321/assets/images/architecture.webp
+curl -I http://47.120.64.37:54321/assets/images/sky-workshop.webp
 ```
 
 检查返回 200、HTML / JavaScript / WebP 的内容类型正确。未知路径和 `/README.md` 应返回 404。桌面与手机实际打开三页，确认：
@@ -127,7 +127,7 @@ mv -Tf /var/www/geekbird/public.rollback /var/www/geekbird/public
 
 根目录 `config.js` 是源项目唯一业务配置。线上对应 `/var/www/geekbird/public/config.js`。线上紧急修改后同步回源项目，避免下次部署覆盖。
 
-图片原件在 `design/originals/`，导出的六张 WebP 在 `assets/images/`，来源映射见 [图片生成指南](image-prompts.md)。网页只使用 WebP，不直接加载 PNG。修改图片构图后复核桌面和手机端，再重新打包。
+新版三张 WebP 的位置和提示词见[插画说明](image-prompts.md)。网页只使用 WebP，不直接加载 PNG。修改图片构图后复核桌面和手机端，再重新打包。
 
 2026-09-19 已部署文字设计版本。当前发布目录为 `/var/www/geekbird/releases/20260919-075312-typography`，上一版本为 `/var/www/geekbird/releases/20260919-073516-production/public`，站外备份为 `/var/backups/geekbird-before-typography-20260919-075312.tar.gz`。沿用已经验证的 Nginx 配置。
 
