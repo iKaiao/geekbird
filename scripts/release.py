@@ -8,11 +8,11 @@ import json
 from pathlib import Path
 import re
 import tarfile
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ("index.html", "service/index.html", "booking/index.html")
-FILES = (*PAGES, "config.js", "assets/app.js", "assets/style.css", "assets/logo.svg",
+FILES = (*PAGES, "404.html", "robots.txt", "sitemap.xml", "config.js", "assets/app.js", "assets/style.css", "assets/logo.svg",
          "assets/images/feathers.webp", "assets/images/feathers-mobile.webp",
          "assets/images/landscape.webp", "assets/images/landscape-mobile.webp",
          "assets/images/architecture.webp", "assets/images/architecture-mobile.webp",
@@ -41,11 +41,15 @@ class Page(HTMLParser):
             self.platform_links.append(attrs)
 
 
-def file_for_url(url):
-    path = unquote(urlsplit(url).path)
+def file_for_url(source, url):
+    # Resolve like the browser, including CSS-relative fonts and images.
+    prefix = "/geekbird/"
+    path = unquote(urlsplit(urljoin(prefix + source, url)).path)
+    assert path.startswith(prefix), f"URL outside the project: {source}: {url}"
+    path = path[len(prefix):]
     if path.endswith("/"):
         path += "index.html"
-    return path.lstrip("/")
+    return path or "index.html"
 
 
 def validate():
@@ -64,24 +68,25 @@ def validate():
             parts = urlsplit(link)
             if parts.scheme or parts.netloc:
                 continue
-            assert link.startswith(("/", "#")), f"Use a root-relative URL: {name}: {link}"
-            target = file_for_url(link) if parts.path else name
+            target = file_for_url(name, link)
             assert target in FILES, f"Unpackaged link: {name}: {link}"
+            if parts.path:
+                assert target != "booking/index.html", f"Unexpected intermediate booking link: {name}"
             if parts.fragment and target in pages:
                 assert parts.fragment in pages[target].ids, f"Missing anchor: {name}: {link}"
     for name, page in pages.items():
         assert page.platform_links, f"Missing direct booking links: {name}"
-        assert "/booking/" not in page.links, f"Unexpected intermediate booking link: {name}"
         assert {link['data-config-link'] for link in page.platform_links} == {'bookingUrl', 'feedbackUrl'}, f"Missing configurable links: {name}"
         for link in page.platform_links:
             assert not link.get('href') and link.get('aria-disabled') == 'true', f"Link must be initialized from config.js: {name}"
-    css = "\n".join((ROOT / name).read_text(encoding="utf-8") for name in FILES if name.endswith(".css"))
     referenced_images = set()
-    for url in re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", css):
-        target = file_for_url(url)
-        assert target in FILES, f"Unpackaged stylesheet image: {url}"
-        if target.endswith(".webp"):
-            referenced_images.add(target)
+    for sheet in (name for name in FILES if name.endswith(".css")):
+        css = (ROOT / sheet).read_text(encoding="utf-8")
+        for url in re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", css):
+            target = file_for_url(sheet, url)
+            assert target in FILES, f"Unpackaged stylesheet resource: {url}"
+            if target.endswith(".webp"):
+                referenced_images.add(target)
     assert {name for name in FILES if name.endswith('.webp')} == referenced_images
     for name in referenced_images:
         data = (ROOT / name).read_bytes()
@@ -98,7 +103,7 @@ def validate():
             continue
         parsed = urlsplit(link)
         assert parsed.scheme in ("http", "https") and parsed.hostname, f"Configure a valid external {key} before release"
-        assert parsed.hostname not in ("localhost", "127.0.0.1", "47.120.64.37"), f"{key} must point to the external platform"
+        assert parsed.hostname not in ("localhost", "127.0.0.1", "47.120.64.37", "geekbird.org", "www.geekbird.org"), f"{key} must point to the external platform"
     assert re.search(r'emergencyQQ\s*:\s*"[1-9][0-9]{4,14}"', config), "Configure a valid contact QQ before release"
     print(f"Checked {len(FILES)} production files, all local references, images and link configuration.")
     return {f"public/{name}": hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in sorted(FILES)}

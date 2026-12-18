@@ -2,12 +2,12 @@
 
 此版本使用 Cloudflare Pages 的 Worker 和 KV，不需要自己的服务器、SSH 或数据库。公开官网保持原来的三个页面。
 
-正式域名预先登记为 <https://geekbird.net/>。在 Pages 项目的 **Custom domains（自定义域）** 中添加 `geekbird.net`，按提示配置 DNS，并等待 HTTPS 生效。
+官网地址为 <https://geekbird.org/>。在 Pages 项目的 **Custom domains（自定义域）** 中添加 `geekbird.org`，按提示配置 DNS，并等待 HTTPS 生效。
 
 ## 首次部署（Cloudflare 控制台）
 
 1. 在 **Workers & Pages → KV** 创建一个 KV 命名空间，例如 `geekbird-settings`。
-2. 在 **Workers & Pages** 创建 **Pages** 项目，连接 `galiandan/geekbird` 仓库，生产分支选 `main`。框架预设选 `None`，构建命令填 `python3 scripts/cloudflare.py`，构建输出目录填 `dist/cloudflare`，根目录留空（仓库根目录）。不要选择普通 Workers 的部署向导。
+2. 在 **Workers & Pages** 创建 **Pages** 项目，连接 `iKaiao/geekbird` 仓库，生产分支选 `main`。框架预设选 `None`，构建命令填 `python3 scripts/cloudflare.py`，构建输出目录填 `dist/cloudflare`，根目录留空（仓库根目录）。不要选择普通 Workers 的部署向导。
 3. 在该 Pages 项目的 **Settings → Bindings** 添加 KV 绑定：变量名必须为 `SITE_CONFIG`，选择刚创建的命名空间。
 4. 在 **Settings → Variables and Secrets** 添加 **Secret**：名称 `ADMIN_PASSWORD`，值为自己生成的至少 16 位长密码。推荐密码管理器生成 24 位以上随机密码。不要写入源码、`config.js` 或普通公开变量。
 5. 保存设置后重新部署，使绑定和密码在新的部署中生效。生产环境与预览环境的设置分别配置；预览环境如需后台，应使用独立的 KV 与密码，避免修改正式配置。
@@ -31,7 +31,7 @@
 
 ## 打开后台
 
-- 地址：<https://geekbird.net/_gb-settings/>；域名绑定完成前，可使用 Pages 分配的 `*.pages.dev` 域名访问同一路径。
+- 地址：<https://geekbird.org/_gb-settings/>；域名绑定完成前，可使用 Pages 分配的 `*.pages.dev` 域名访问同一路径。
 - 浏览器会弹出身份验证窗口，用户名填 `admin`，密码填上面设置的 `ADMIN_PASSWORD`。
 - 页面与读写接口都在服务端校验密码，公开导航没有后台链接；后台响应禁止缓存和搜索收录。
 - 只能通过 HTTPS 在线管理。建议在个人浏览器或独立隐私窗口操作；Basic 身份验证由浏览器暂存，使用完关闭整个隐私窗口。更换密码需在 Cloudflare 更新 Secret 并重新部署。
@@ -65,11 +65,11 @@ KV 在全球各地区最终一致，通常约 60 秒、部分地区可能更久�
 1. 在 `*.pages.dev` 地址确认首页、服务页、预约页和图片正常；预约和服务反馈按钮直接进入对应外部表单。
 2. 核对原 VPS 的 QQ 和预约链接。在 Pages 后台填写并保存，稍后刷新公开页面验证。VPS 的磁盘配置、密码不会自动导入 Cloudflare；源码默认值仅在 KV 尚未保存时使用。
 3. 用未登录的隐私窗口检查 `/_gb-settings/` 和 `/_gb-settings/api` 均要求身份验证。`/README.md`、`/server/admin.py` 和随机未知路径应返回 404。
-4. 在 Pages **Custom domains** 添加 `geekbird.net`。若域名原有指向 VPS 的记录，按 Pages 提示替换对应记录；等待域名验证及 HTTPS 完成。
-5. 在 `https://geekbird.net` 再次检查页面、后台登录与保存。初次切换可能需要在新域名重新登录。
+4. 在 Pages **Custom domains** 添加 `geekbird.org`。若域名原有指向 VPS 的记录，按 Pages 提示替换对应记录；等待域名验证及 HTTPS 完成。
+5. 在 `https://geekbird.org` 再次检查页面、后台登录与保存。初次切换可能需要在新域名重新登录。
 6. 验收完成前保留原 VPS。回滚 Pages 部署只回滚代码，不回滚 KV；如需恢复旧配置，在后台重新填写。
 
-源码 canonical 和站点地图使用 `https://geekbird.net`。后台地址不出现在公开导航、`robots.txt` 或站点地图中，通过密码验证和 `noindex` 响应保护。
+源码 canonical 和站点地图使用 `https://geekbird.org`。后台地址不出现在公开导航、`robots.txt` 或站点地图中，通过密码验证和 `noindex` 响应保护。
 
 ## 本地检查
 

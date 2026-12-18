@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const config = window.GEEKBIRD_CONFIG || {};
+  const qq = String(config.emergencyQQ || '');
+  const hasQQ = /^[1-9]\d{4,14}$/.test(qq);
   function bindLinks(key, label, statusSelector) {
     let href = '';
     try {
@@ -8,9 +10,10 @@
       const url = new URL(value);
       if (typeof value === 'string' && value.length <= 4096 && !/\s/.test(value.trim()) &&
           ['http:', 'https:'].includes(url.protocol) && url.origin !== location.origin &&
+          !['geekbird.org', 'www.geekbird.org'].includes(url.hostname) &&
           !url.username && !url.password) href = url.href;
     } catch { /* Invalid configuration is handled below. */ }
-    const message = `${label}入口暂未开放，可以先通过 QQ 联系我们。`;
+    const message = `${label}入口暂未开放${hasQQ ? '，可以先通过 QQ 联系我们' : ''}。`;
     document.querySelectorAll(`[data-config-link="${key}"]`).forEach(link => {
       if (href) {
         link.href = href;
@@ -31,11 +34,10 @@
   bindLinks('bookingUrl', '预约', '#booking-status');
   bindLinks('feedbackUrl', '反馈', '#feedback-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const qq = String(config.emergencyQQ || '');
   const contact = document.querySelector('.contact');
-  document.querySelector('[data-qq]').textContent = /^[1-9]\d{4,14}$/.test(qq) ? qq : 'QQ 号暂未公布';
+  document.querySelector('[data-qq]').textContent = hasQQ ? qq : 'QQ 号暂未公布';
   const copyQQ = document.querySelector('[data-copy-qq]');
-  copyQQ.disabled = !/^[1-9]\d{4,14}$/.test(qq);
+  copyQQ.disabled = !hasQQ;
   copyQQ.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(qq); document.querySelector('.contact-status').textContent = 'QQ 号已复制，添加好友后说说设备的情况吧。'; }
     catch { document.querySelector('.contact-status').textContent = '请长按或选中上方 QQ 号手动复制。'; }
@@ -51,14 +53,6 @@
   }
   const home = document.querySelector('.hero-home');
   if (home) {
-    const title = home.querySelector('h1');
-    let index = 0;
-    [...title.childNodes].forEach(node => {
-      if (node.nodeType !== Node.TEXT_NODE) return;
-      const fragment = document.createDocumentFragment();
-      for (const char of node.textContent) { const span = document.createElement('span'); span.className = 'char'; span.style.setProperty('--i', index++); span.textContent = char; fragment.append(span); }
-      node.replaceWith(fragment);
-    });
     home.addEventListener('pointermove', e => {
       if (reduced.matches || e.pointerType !== 'mouse') return;
       home.style.setProperty('--mx', `${(e.clientX / innerWidth - .5) * 9}px`);

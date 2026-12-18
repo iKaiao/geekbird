@@ -58,7 +58,7 @@ test('configuration updates every booking entry, not just the first', () => {
   assert.ok(render(url).links.every(link => link.href === url));
 });
 
-for (const value of ['', undefined, 'not a url', 'javascript:alert(1)', 'http://localhost:8080/booking/']) {
+for (const value of ['', undefined, 'not a url', 'javascript:alert(1)', 'http://localhost:8080/booking/', 'https://geekbird.org/booking/']) {
   test(`invalid or disabled booking (${value}) disables every entry and shows status`, () => {
     const { links, status } = render(value);
     assert.ok(links.every(link => !link.href && link.attributes['aria-disabled'] === 'true'));
@@ -77,7 +77,7 @@ test('feedback uses its own configured address and does not depend on booking', 
   assert.ok(result.feedbackLinks.every(link => link.href === url && !link.attributes['aria-disabled']));
   assert.equal(result.feedbackStatus.hidden, true);
 });
-for (const value of ['', undefined, 'not a url', 'javascript:alert(1)', 'https://user:pass@example.org/', 'http://localhost:8080/feedback/']) {
+for (const value of ['', undefined, 'not a url', 'javascript:alert(1)', 'https://user:pass@example.org/', 'http://localhost:8080/feedback/', 'https://www.geekbird.org/feedback/']) {
   test(`invalid feedback (${value}) does not disable booking`, () => {
     const result = render(booking, true, value);
     assert.ok(result.feedbackLinks.every(link => !link.href && link.attributes['aria-disabled'] === 'true'));

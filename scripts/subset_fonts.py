@@ -52,7 +52,7 @@ def main():
         ranges = re.findall(r'unicode-range:\s*([^;]+);', css)
         range_rule = f'\n  unicode-range: {ranges[0]};' if ranges else ''
         low, *_, high = weights.split(';')
-        css_parts.append(f"@font-face {{\n  font-family: '{family}';\n  font-style: normal;\n  font-weight: {low} {high};\n  font-display: swap;\n  src: url('/assets/fonts/{slug}.woff2') format('woff2');{range_rule}\n}}")
+        css_parts.append(f"@font-face {{\n  font-family: '{family}';\n  font-style: normal;\n  font-weight: {low} {high};\n  font-display: swap;\n  src: url('{slug}.woff2') format('woff2');{range_rule}\n}}")
         print(f'{family}: {len(chars)} characters; {len(font):,} bytes')
     (folder / 'fonts.css').write_text('\n\n'.join(css_parts) + '\n', encoding='utf-8')
 

@@ -22,7 +22,7 @@
 python3 scripts/release.py
 ```
 
-输出 `dist/geekbird-site.tar.gz`、`dist/manifest.json`、`dist/SHA256SUMS`。压缩包解开后是 `public/`，共 18 个文件。每次修改配置、页面或图片后重新打包。新增中文文案时，先运行 `python3 scripts/subset_fonts.py` 更新本地字体子集；字体许可文件随包分发。只有格式整理或文件相同的重复打包会得到相同的校验值。
+输出 `dist/geekbird-site.tar.gz`、`dist/manifest.json`、`dist/SHA256SUMS`。压缩包解开后是 `public/`，共 21 个文件。每次修改配置、页面或图片后重新打包。新增中文文案时，先运行 `python3 scripts/subset_fonts.py` 更新本地字体子集；字体许可文件随包分发。只有格式整理或文件相同的重复打包会得到相同的校验值。
 
 上传到服务器的临时接收目录：
 

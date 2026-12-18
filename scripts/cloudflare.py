@@ -18,8 +18,7 @@ def build():
         destination = output / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, destination)
-    for name in ('404.html', '_headers', 'robots.txt', 'sitemap.xml'):
-        shutil.copyfile(ROOT / 'cloudflare' / name, output / name)
+    shutil.copyfile(ROOT / 'cloudflare/_headers', output / '_headers')
     html = (ROOT / 'cloudflare/admin.html').read_text(encoding='utf-8')
     worker = (ROOT / 'cloudflare/worker.js').read_text(encoding='utf-8')
     assert worker.count('"__ADMIN_HTML__"') == 1
@@ -30,7 +29,7 @@ def build():
         'exclude': [],
     }, indent=2) + '\n', encoding='utf-8')
     # Package only the explicit Pages output; secrets, VPS service and docs stay out.
-    manifest = {str(path.relative_to(output)): hashlib.sha256(path.read_bytes()).hexdigest()
+    manifest = {path.relative_to(output).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
                 for path in sorted(output.rglob('*')) if path.is_file()}
     archive = ROOT / 'dist/geekbird-cloudflare-pages.zip'
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as package:

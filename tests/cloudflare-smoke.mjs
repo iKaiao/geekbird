@@ -44,6 +44,6 @@ try {
 } finally {
   assert.equal((await save(original)).status, 200, 'Restore local test configuration');
 }
-assert.match(await (await fetch(base + '/sitemap.xml')).text(), /https:\/\/geekbird.net\/booking\//);
+assert.match(await (await fetch(base + '/sitemap.xml')).text(), /https:\/\/geekbird\.org\/booking\//);
 assert.ok(!(await (await fetch(base + '/robots.txt')).text()).includes('_gb-settings'));
 console.log('Cloudflare runtime verified: static assets, 404, private routes, headers, local KV writes and public configuration.');

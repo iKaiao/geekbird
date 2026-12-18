@@ -1,15 +1,19 @@
 # 极客鸟 GeekBird
 
-正式部署目标为 **Cloudflare Pages**，包含三个公开页面与密码保护的配置后台。无需 SSH、独立服务器或 npm 构建依赖；管理配置保存在 Cloudflare KV。
+官网 [geekbird.org](https://geekbird.org/) 由 Cloudflare Pages 从本仓库发布。GitHub Pages 使用同一套静态页面，预约和反馈都直达外部表单。
+
+## GitHub Pages
+
+在仓库的 **Settings → Pages** 选择 **Deploy from a branch**，发布源为 `main` 分支的 `/ (root)`。项目地址为 <https://ikaiao.github.io/geekbird/>。页面、脚本、字体和图片通过相对路径加载，正式网址和站点地图统一使用 `https://geekbird.org/`。
+
+[`_config.yml`](_config.yml) 排除后台、原始设计、部署脚本和文档。GitHub Pages 直接读取 [`config.js`](config.js)。在线管理和 KV 配置只在 Cloudflare 部署中可用，修改 KV 不会自动更新 GitHub Pages。
 
 ## 正式访问地址
 
-正式域名：<https://geekbird.net/>。域名绑定和部署完成后使用以下地址：
-
-- 首页：<https://geekbird.net/>
-- 维修服务：<https://geekbird.net/service/>
-- 预约页面：<https://geekbird.net/booking/>
-- 管理后台：<https://geekbird.net/_gb-settings/>
+- 首页：<https://geekbird.org/>
+- 维修服务：<https://geekbird.org/service/>
+- 预约页面：<https://geekbird.org/booking/>
+- 管理后台：<https://geekbird.org/_gb-settings/>
 
 ## Cloudflare 管理后台
 
@@ -19,7 +23,7 @@
 
 在 Cloudflare 控制台进入 **Workers & Pages**，创建 **Pages** 项目并连接代码仓库，填写：
 
-- 代码仓库：`galiandan/geekbird`
+- 代码仓库：`iKaiao/geekbird`
 - 生产分支：`main`
 - 框架预设：`None`
 - 构建命令：`python3 scripts/cloudflare.py`
@@ -28,7 +32,7 @@
 
 这里要创建 **Pages** 项目，选择连接 Git 仓库。不要使用普通 Workers 的部署向导，也不要把输出目录设成仓库根目录。
 
-在项目的 **Custom domains（自定义域）** 中添加 `geekbird.net`，按提示完成 DNS 配置，等待域名和 HTTPS 生效。绑定完成前也可使用 Cloudflare 分配的 `*.pages.dev` 地址访问。
+在项目的 **Custom domains（自定义域）** 中添加 `geekbird.org`，按提示完成 DNS 配置，等待域名和 HTTPS 生效。绑定完成前也可使用 Cloudflare 分配的 `*.pages.dev` 地址访问。
 
 ### 2. 设置管理密码
 
@@ -57,7 +61,7 @@ KV 用来保存 QQ 和预约链接，与管理密码是两个独立设置，两�
 
 ### 4. 登录与日常修改
 
-打开 <https://geekbird.net/_gb-settings/>，浏览器弹出身份验证窗口时，用户名填 **`admin`**，密码填自己设置的值。
+打开 <https://geekbird.org/_gb-settings/>，浏览器弹出身份验证窗口时，用户名填 **`admin`**，密码填自己设置的值。
 
 - **联系 QQ**：填写 5–15 位数字，不能以 0 开头；留空显示“QQ 号暂未公布”。
 - **预约链接**：填写外部预约平台的完整 `http://` 或 `https://` 链接；留空暂停预约入口。
@@ -97,6 +101,10 @@ geekbird/
 ├── index.html                 首页
 ├── service/index.html         服务页
 ├── booking/index.html         预约首屏
+├── _config.yml                GitHub Pages 静态发布范围
+├── 404.html                   两套部署共用的错误页
+├── robots.txt                 搜索引擎抓取规则
+├── sitemap.xml                正式站点地图
 ├── config.js                  初始业务配置，Cloudflare 首次保存后以 KV 为准
 ├── cloudflare/
 │   ├── admin.html             管理页面，构建时内嵌于 Worker
@@ -163,7 +171,7 @@ node --test tests/*.test.mjs
 
 1. 先通过 Pages 分配的 `*.pages.dev` 地址验证页面、密码登录和配置保存。
 2. VPS 的配置不会自动同步到 Cloudflare KV。部署前核对 VPS 后台的 QQ 与预约链接，在 Pages 后台保存一遍；此前尚未保存时会使用源码 `config.js` 的默认值。
-3. 在 Pages 的 **Custom domains（自定义域）** 添加 `geekbird.net`，按提示调整 DNS，等待 HTTPS 生效后再验证正式地址。
+3. 在 Pages 的 **Custom domains（自定义域）** 添加 `geekbird.org`，按提示调整 DNS，等待 HTTPS 生效后再验证正式地址。
 4. 保留 VPS 供切换期间回退。Pages 回滚部署不会回滚 KV 配置；修改重要配置前记下原值。
 
 VPS 网站：<https://47.120.64.37/>，VPS 后台：<https://47.120.64.37/_gb-settings/>；原 `http://47.120.64.37:54321/` 也保留。两套后台各自保存配置和密码，互不同步。历史服务、备份和证书续期说明见 [VPS 部署记录](docs/vps.md)，早期纯静态部署见 [Nginx 部署说明](docs/deployment.md)。

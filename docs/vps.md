@@ -9,7 +9,7 @@
 - 管理后台：<https://47.120.64.37/_gb-settings/>。
 - 用户名：`admin`；密码为部署时单独设置的管理密码，不记录在仓库中。
 
-原 HTTP 地址上的管理路径会跳到 HTTPS，登录信息通过加密连接传输。IP 地址使用 Let's Encrypt 签发的受信任证书。正式域名仍预定为 `geekbird.net`，绑定完成前使用上面的 IP 地址。
+原 HTTP 地址上的管理路径会跳到 HTTPS，登录信息通过加密连接传输。IP 地址使用 Let's Encrypt 签发的受信任证书。现官网为 <https://geekbird.org/>，以上 IP 仅用于原 VPS 的维护。
 
 ## VPS 与 Cloudflare 的区别
 

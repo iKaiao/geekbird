@@ -1,0 +1,11 @@
+# GitHub Pages publishes the public site from the root of main.
+exclude:
+  - README.md
+  - cloudflare
+  - deploy
+  - design
+  - dist
+  - docs
+  - scripts
+  - server
+  - tests

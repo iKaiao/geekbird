@@ -1,41 +1,42 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <link rel="canonical" href="https://geekbird.net/booking/">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#080a0b">
     <meta name="description" content="预约极客鸟志愿电脑维修。告诉我们设备发生了什么，一起找到下一步。点击“开始预约”前往外部预约平台。">
-    <title>修复此刻，连接更大的未来 · 极客鸟 GeekBird</title>
-    <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-    <link rel="preload" href="/assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20260920-direct-forms">
-    <link rel="stylesheet" href="/assets/style.css?v=20260920-direct-forms">
-    <script defer src="/config.js"></script>
-    <script defer src="/assets/app.js?v=20260920-config-links"></script>
+    <link rel="canonical" href="https://geekbird.org/booking/">
+    <title>预约维修 · 极客鸟 GeekBird</title>
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/noto-sans-sc.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" media="(max-width: 650px)" href="../assets/images/architecture-mobile.webp?v=3" fetchpriority="high">
+    <link rel="preload" as="image" media="(min-width: 651px)" href="../assets/images/architecture.webp?v=3" fetchpriority="high">
+    <link rel="stylesheet" href="../assets/fonts/fonts.css?v=20261218">
+    <link rel="stylesheet" href="../assets/style.css?v=20261218">
+    <script defer src="../config.js"></script>
+    <script defer src="../assets/app.js?v=20261218"></script>
   </head>
   <body class="page-booking">
     <a class="skip" href="#main">跳至主要内容</a>
     <header class="header">
-      <a class="brand" href="/" aria-label="极客鸟 GeekBird 首页"><span class="logo"><img src="/assets/logo.svg" alt="" width="736" height="702"></span><span>极客鸟 <b>GeekBird</b></span></a>
+      <a class="brand" href="../" aria-label="极客鸟 GeekBird 首页"><span class="logo"><img src="../assets/logo.svg" alt="" width="736" height="702"></span><span>极客鸟 <b>GeekBird</b></span></a>
       <nav aria-label="主导航">
-        <a href="/" >首页</a>
-        <a href="/service/" >服务</a>
-        <a href="/#about">关于</a>
+        <a href="../">首页</a>
+        <a href="../service/">服务</a>
+        <a href="../#about">关于</a>
       </nav>
-      <a class="nav-book" data-config-link="bookingUrl" aria-disabled="true">预约维修 <span>↗</span></a>
+      <a class="nav-book" data-config-link="bookingUrl" aria-disabled="true">预约维修 <span aria-hidden="true">↗</span></a>
     </header>
     <main id="main">
       <section class="hero hero-booking">
-        <div class="hero-art" aria-hidden="true">
-        </div>
+        <div class="hero-art" aria-hidden="true"></div>
         <div class="hero-content">
-          <p class="eyebrow">ONE SMALL REPAIR.<br>A NEW BEGINNING.</p>
+          <p class="eyebrow">预约维修<span lang="en">A NEW BEGINNING</span></p>
           <h1>修复此刻<br>连接更大的<span class="accent">未来。</span></h1>
           <p class="hero-desc">不必把问题说得很专业。<br>告诉我们发生了什么，一起找到下一步。</p>
           <div class="actions">
-            <a class="button" data-config-link="bookingUrl" aria-disabled="true">开始预约 <span>↗</span></a>
-            <a class="button button-secondary" data-config-link="feedbackUrl" aria-disabled="true">服务反馈 <span>↗</span></a>
+            <a class="button" data-config-link="bookingUrl" aria-disabled="true">开始预约 <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" data-config-link="feedbackUrl" aria-disabled="true">服务反馈 <span aria-hidden="true">↗</span></a>
           </div>
           <p class="hero-desc" id="booking-status" role="status" hidden></p>
           <p class="hero-desc" id="feedback-status" role="status" hidden></p>
@@ -47,12 +48,11 @@
         <div class="hero-bottom">
           <span>REPAIR / REUSE / RECONNECT</span>
           <span>KEEP WHAT MATTERS.</span>
-          <span>03 / 03</span>
         </div>
       </section>
     </main>
     <footer class="footer">
-      <a class="brand" href="/"><span class="logo"><img src="/assets/logo.svg" alt="" width="736" height="702"></span><span>极客鸟 <b>GeekBird</b></span></a>
+      <a class="brand" href="../"><span class="logo"><img src="../assets/logo.svg" alt="" width="736" height="702"></span><span>极客鸟 <b>GeekBird</b></span></a>
       <span>让设备多用一天，让热爱多走一程。</span>
       <a data-config-link="bookingUrl" aria-disabled="true">预约一次修复 ↗</a>
       <div class="footer-bottom">
@@ -61,7 +61,13 @@
       </div>
     </footer>
     <details class="contact">
-      <summary>联系极客鸟 <span>＋</span></summary>
+      <summary>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 10 10 0 0 1-4-.8L3 21l1.5-4.7A8.5 8.5 0 0 1 3 11.5a9 8.5 0 0 1 18 0Z"/>
+          <path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1"/>
+        </svg>
+        联系极客鸟<span aria-hidden="true">＋</span>
+      </summary>
       <div>
         <small>和志愿者聊聊 · QQ</small>
         <p data-qq></p>
