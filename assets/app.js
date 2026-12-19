@@ -16,7 +16,8 @@
   }
 
   function setLinks(key, statusId, message) {
-    const href = externalUrl(config[key]);
+    const open = key === 'bookingUrl' ? config.bookingOpen : config.feedbackOpen;
+    const href = open === false ? null : externalUrl(config[key]);
     for (const link of document.querySelectorAll('[data-config-link="' + key + '"]')) {
       if (href) {
         link.href = href;
@@ -36,6 +37,14 @@
 
   setLinks('bookingUrl', '#booking-status', '预约入口暂未开放，可以联系志愿者咨询。');
   setLinks('feedbackUrl', '#feedback-status', '反馈入口暂未开放。');
+
+  const notice = document.querySelector('[data-announcement]');
+  if (notice && typeof config.announcement === 'string' && config.announcement.trim()) {
+    notice.textContent = config.announcement.trim();
+    notice.parentElement.hidden = false;
+  }
+  const bookingNote = document.querySelector('.appointment .note');
+  if (bookingNote) bookingNote.hidden = config.bookingOpen === false || !externalUrl(config.bookingUrl);
 
   const menu = document.querySelector('.menu');
   const nav = document.querySelector('#nav');

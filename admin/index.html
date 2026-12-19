@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <meta name="theme-color" content="#ffffff">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+    <title>管理后台 · 极客鸟</title>
+    <link rel="icon" href="../assets/logo.svg?v=sky1" type="image/svg+xml">
+    <script src="../assets/theme.js?v=moon1"></script>
+    <link rel="stylesheet" href="../assets/style.css?v=moon1">
+    <link rel="stylesheet" href="./admin.css?v=moon1">
+    <script type="module" src="./admin.js?v=moon1"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="shell bar">
+        <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="50" height="40">极客鸟</a>
+        <span class="caption">管理后台</span>
+        <button class="theme-toggle" type="button" data-toggle-theme aria-label="切换外观" hidden>
+          <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#moon"></use></svg>
+          <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#sun"></use></svg>
+        </button>
+        <a class="text-action" href="../" target="_blank" rel="noopener noreferrer">查看官网<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#out"></use></svg></a>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="heading line">
+        <h1>站点设置</h1>
+        <a class="history" href="https://github.com/iKaiao/geekbird/commits/main/config.js" target="_blank" rel="noopener noreferrer">配置历史 <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#out"></use></svg></a>
+      </div>
+      <noscript>请启用 JavaScript 来读取和编辑网站设置。</noscript>
+      <form id="settings" autocomplete="off">
+        <fieldset disabled id="fields">
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#sun"></use></svg>网站外观</h2>
+            <fieldset>
+              <legend>访客默认主题</legend>
+              <div class="modes">
+                <label><input type="radio" name="defaultTheme" value="system"><span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#system"></use></svg>跟随系统</span></label>
+                <label><input type="radio" name="defaultTheme" value="light"><span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#sun"></use></svg>浅色</span></label>
+                <label><input type="radio" name="defaultTheme" value="dark"><span><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#moon"></use></svg>夜间</span></label>
+              </div>
+              <p class="muted">访客手动选择的外观优先。</p>
+            </fieldset>
+            <div class="line">
+              <label for="announcement">全站公告</label>
+              <span class="counter" id="counter">0 / 120</span>
+            </div>
+            <textarea name="announcement" id="announcement" placeholder="填写服务时间或临时安排，留空隐藏公告" maxlength="120" rows="2" aria-describedby="counter"></textarea>
+          </section>
+          <section class="panel">
+            <h2><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#settings"></use></svg>服务与联系</h2>
+            <div class="service-field">
+              <div class="line">
+                <label for="booking">预约链接</label>
+                <label class="switch"><input type="checkbox" name="bookingOpen" role="switch" aria-label="开放预约"><span></span><strong></strong></label>
+              </div>
+              <input type="url" name="bookingUrl" id="booking" autocomplete="off" maxlength="4096" placeholder="https://" spellcheck="false">
+            </div>
+            <div class="service-field">
+              <div class="line">
+                <label for="feedback">反馈链接</label>
+                <label class="switch"><input type="checkbox" name="feedbackOpen" role="switch" aria-label="开放反馈"><span></span><strong></strong></label>
+              </div>
+              <input type="url" name="feedbackUrl" id="feedback" autocomplete="off" maxlength="4096" placeholder="https://" spellcheck="false">
+            </div>
+            <label for="qq">联系 QQ</label>
+            <input id="qq" name="emergencyQQ" type="text" placeholder="留空隐藏号码" autocomplete="off" inputmode="numeric" maxlength="15" pattern="[1-9][0-9]{4,14}">
+            <p class="muted">暂停服务会保留原链接。请只填写可以公开的信息。</p>
+          </section>
+        </fieldset>
+        <aside class="panel" aria-label="预览和发布">
+          <div class="line"><h2>实时预览</h2><span id="mode-label"></span></div>
+          <div class="mini">
+            <div id="preview-notice" hidden></div>
+            <div class="mini-hero">
+              <strong>电脑出问题？<br>我们<span>一起修。</span></strong>
+            </div>
+          </div>
+          <dl>
+            <div><dt>预约维修</dt><dd id="preview-booking">—</dd></div>
+            <div><dt>服务反馈</dt><dd id="preview-feedback">—</dd></div>
+            <div><dt>联系 QQ</dt><dd id="preview-qq">—</dd></div>
+          </dl>
+          <div class="publish">
+            <div class="line"><p role="status" id="status">正在读取设置…</p>
+              <button type="button" class="text-action" id="reload" title="从仓库重新读取配置"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#refresh"></use></svg>重新读取</button>
+            </div>
+            <div class="commands">
+              <button class="button secondary" type="button" id="undo" disabled>撤销</button>
+              <button type="submit" class="button primary" id="review" disabled><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#lock"></use></svg>发布更改</button>
+            </div>
+            <p class="muted">仅有仓库写入权限的成员可以发布。<a id="commit" hidden target="_blank" rel="noopener noreferrer">查看提交 ↗</a></p>
+          </div>
+        </aside>
+      </form>
+    </main>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <button type="button" class="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#close"></use></svg></button>
+      <h2 id="confirm-title">发布站点设置</h2>
+      <p id="summary"></p>
+      <p>将更新 <b>iKaiao/geekbird</b> 的 <code>main/config.js</code>。GitHub Pages 构建完成后生效。</p>
+      <div id="api-mode">
+        <div class="line">
+          <label for="token">GitHub 细粒度令牌</label>
+          <a href="https://github.com/settings/personal-access-tokens/new?name=Geekbird%20settings&amp;expires_in=1&amp;contents=write" target="_blank" rel="noopener noreferrer">创建令牌 ↗</a>
+        </div>
+        <input id="token" type="password" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…" aria-describedby="key-hint">
+        <p class="muted" id="key-hint">仅选择 geekbird 仓库，将 Contents 设为 Read and write。令牌只发往 GitHub API，不保存在网站中。</p>
+        <button class="button primary" type="button" id="publish">确认发布</button>
+      </div>
+      <p id="error" role="alert"></p>
+      <details id="manual">
+        <summary>使用 GitHub 网页编辑器发布<svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#plus"></use></svg></summary>
+        <p>复制下方配置，在 GitHub 登录后替换 <code>config.js</code> 全文并提交。提交前请核对文件变更。</p>
+        <textarea id="source" readonly spellcheck="false" rows="5" aria-label="待提交的公开配置"></textarea>
+        <div class="line">
+          <button class="text-action" type="button" id="copy"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg?v=moon1#copy"></use></svg>复制配置</button>
+          <a href="https://github.com/iKaiao/geekbird/edit/main/config.js" target="_blank" rel="noopener noreferrer">打开编辑器 ↗</a>
+        </div>
+        <p role="status" id="copy-status"></p>
+      </details>
+    </dialog>
+  </body>
+</html>

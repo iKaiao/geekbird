@@ -11,7 +11,7 @@
 
 ## 修改配置和文字
 
-预约、反馈和 QQ 的默认值在 [config.js](../config.js) 中维护。Cloudflare 上已保存的配置优先，详情见[后台说明](cloudflare.md)。所有公开页面共用 [app.js](../assets/app.js)。访客停用 JavaScript 时，正文和折叠项仍可阅读。
+通过[管理后台](https://www.geekbird.org/admin/) 修改公告、默认外观、预约、反馈和 QQ，对应的公开配置文件为 [config.js](../config.js)。[使用说明](../README.md#管理后台)中列出了两种发布方式。所有公开页面共用 [app.js](../assets/app.js)。访客停用 JavaScript 时，正文和折叠项仍可阅读。
 
 更新中文后运行 `python3 scripts/subset_fonts.py` 刷新本地字体子集。然后运行 `python3 scripts/cloudflare.py` 与 `node --test tests/*.test.mjs`。检查桌面和手机下的长标题、换行、服务直达链接与 QQ 联系窗口。
 

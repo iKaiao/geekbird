@@ -14,10 +14,14 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ("index.html", "service/index.html", "booking/index.html")
 FILES = (*PAGES, "404.html", "robots.txt", "sitemap.xml", "config.js", "assets/app.js", "assets/style.css", "assets/logo.svg",
-         "assets/icons.svg", "assets/images/sky-workshop.webp",
+         "assets/theme.js", "assets/icons.svg", "assets/images/sky-workshop.webp",
+         "assets/images/night-workshop.webp", "assets/images/night-volunteers.webp",
          "assets/images/equipment.webp", "assets/images/volunteers.webp",
          "assets/fonts/fonts.css", "assets/fonts/noto-sans-sc.woff2", "assets/fonts/manrope.woff2",
          "assets/fonts/noto-sans-sc-OFL.txt", "assets/fonts/manrope-OFL.txt")
+
+# GitHub Pages publishes these files directly. Cloudflare and the VPS have their own private admin route.
+GITHUB_ADMIN = ("admin/index.html", "admin/admin.js", "admin/admin.css", "admin/settings.js")
 
 
 class Page(HTMLParser):
@@ -53,7 +57,7 @@ def file_for_url(source, url):
 
 
 def validate():
-    for name in FILES:
+    for name in (*FILES, *GITHUB_ADMIN):
         path = ROOT / name
         assert path.is_file() and not path.is_symlink(), f"Missing or linked file: {name}"
         assert path.stat().st_size, f"Empty file: {name}"
@@ -69,13 +73,15 @@ def validate():
         page.feed((ROOT / name).read_text(encoding="utf-8"))
         assert not page.forms, f"Unexpected booking form in {name}"
         pages[name] = page
-    for name, page in pages.items():
+    admin = Page()
+    admin.feed((ROOT / "admin/index.html").read_text(encoding="utf-8"))
+    for name, page in {**pages, "admin/index.html": admin}.items():
         for link in page.links:
             parts = urlsplit(link)
             if parts.scheme or parts.netloc:
                 continue
             target = file_for_url(name, link)
-            assert target in FILES, f"Unpackaged link: {name}: {link}"
+            assert target in FILES or (page is admin and target in GITHUB_ADMIN), f"Unpackaged link: {name}: {link}"
             if target.endswith(".webp"):
                 referenced_images.add(target)
             if parts.path:
@@ -89,7 +95,7 @@ def validate():
         assert {link['data-config-link'] for link in page.platform_links} == {'bookingUrl', 'feedbackUrl'}, f"Missing configurable links: {name}"
         for link in page.platform_links:
             assert not link.get('href') and link.get('aria-disabled') == 'true', f"Link must be initialized from config.js: {name}"
-    for sheet in (name for name in FILES if name.endswith(".css")):
+    for sheet in (name for name in (*FILES, *GITHUB_ADMIN) if name.endswith(".css")):
         css = (ROOT / sheet).read_text(encoding="utf-8")
         for url in re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", css):
             target = file_for_url(sheet, url)
@@ -104,16 +110,24 @@ def validate():
         if name.endswith(".woff2"):
             assert (ROOT / name).read_bytes()[:4] == b"wOF2", f"Invalid WOFF2: {name}"
     config = (ROOT / "config.js").read_text(encoding="utf-8")
+    assert re.search(r'^  defaultTheme: "(system|dark|light)",', config, re.M), "Invalid site theme"
+    notice = re.search(r'^  announcement: (".*"),', config, re.M)
+    assert notice and len(json.loads(notice[1])) <= 120, "Invalid announcement"
     for key in ('bookingUrl', 'feedbackUrl'):
+        flag = key[:-3] + 'Open'
+        state = re.search(rf'^  {flag}: (true|false),', config, re.M)
+        assert state, f"Missing {flag}"
         match = re.search(rf'{key}\s*:\s*("(?:[^"\\]|\\.)*")', config)
         assert match, f"Missing {key} in config.js"
         link = json.loads(match[1]).strip()
         if not link:
+            assert state[1] == "false", f"Open entry needs a valid {key}"
             continue
         parsed = urlsplit(link)
         assert parsed.scheme in ("http", "https") and parsed.hostname, f"Configure a valid external {key} before release"
-        assert parsed.hostname not in ("localhost", "127.0.0.1", "47.120.64.37", "geekbird.org", "www.geekbird.org"), f"{key} must point to the external platform"
-    assert re.search(r'emergencyQQ\s*:\s*"[1-9][0-9]{4,14}"', config), "Configure a valid contact QQ before release"
+        assert not (parsed.username or parsed.password or re.search(r'\s', link)), f"Invalid URL in {key}"
+        assert parsed.hostname not in ("ikaiao.github.io", "localhost", "127.0.0.1", "47.120.64.37", "geekbird.org", "www.geekbird.org"), f"{key} must point to the external platform"
+    assert re.search(r'emergencyQQ\s*:\s*"(?:[1-9][0-9]{4,14})?"', config), "Configure a valid contact QQ before release"
     print(f"Checked {len(FILES)} production files, all local references, images and link configuration.")
     return {f"public/{name}": hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in sorted(FILES)}
 

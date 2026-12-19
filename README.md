@@ -1,19 +1,44 @@
 # 极客鸟 · 志愿电脑维修
 
-官网 [geekbird.org](https://geekbird.org/) 由 Cloudflare Pages 从本仓库发布。GitHub Pages 使用同一套静态页面，预约和反馈都直达外部表单。
+[极客鸟官网](https://www.geekbird.org/) 通过 GitHub Pages 从本仓库发布。预约和反馈直达外部表单。
 
 ## GitHub Pages
 
 在仓库的 **Settings → Pages** 选择 **Deploy from a branch**，发布源为 `main` 分支的 `/ (root)`。项目地址为 <https://ikaiao.github.io/geekbird/>。页面、脚本、字体和图片通过相对路径加载，正式网址和站点地图统一使用 `https://geekbird.org/`。
 
-[`_config.yml`](_config.yml) 排除后台、原始设计、部署脚本和文档。GitHub Pages 直接读取 [`config.js`](config.js)。在线管理和 KV 配置只在 Cloudflare 部署中可用，修改 KV 不会自动更新 GitHub Pages。
+[`_config.yml`](_config.yml) 排除其他部署环境的后台、原始设计、部署脚本和文档。GitHub Pages 发布 `admin/` 的管理界面。
 
 ## 正式访问地址
 
 - 首页：<https://geekbird.org/>
 - 维修服务：<https://geekbird.org/service/>
 - 预约页面：<https://geekbird.org/booking/>
-- 管理后台：<https://geekbird.org/_gb-settings/>
+- [管理后台](https://www.geekbird.org/admin/)
+
+## 管理后台
+
+打开 [极客鸟管理后台](https://www.geekbird.org/admin/) 可预览当前配置。页面只涉及已公开的网站内容。发布权限由 GitHub 核验，只有能够向 `iKaiao/geekbird` 的 `main` 分支提交文件的成员可以改变线上设置。
+
+- **默认外观**可选跟随系统、浅色或夜间。访客点击页头的太阳或月亮图标切换外观。页脚可以恢复网站默认值，或单独选择跟随系统。手动偏好保存在当前浏览器中。
+- **全站公告**最多 120 个字符，留空隐藏。公告以纯文本显示在首页、维修服务和预约页的导航下方。
+- **预约和反馈**可分别更换外链，或暂停并保留现有网址。
+- **联系 QQ**接受 5 至 15 位数字。留空时不展示号码。
+
+### 发布与回退
+
+编辑后核对右侧实时预览，点击「发布更改」，选择以下一种方式。
+
+1. **直接发布**。使用 GitHub [细粒度个人访问令牌](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)，限定到 `iKaiao/geekbird` 并授予 `Contents` 的读写权限，选择短有效期。令牌仅用于本次对 [GitHub 仓库内容 API](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents) 的请求。页面不把令牌写入本地存储或配置文件。如配置已有其他人更新，先重新读取并核对。
+2. **通过 GitHub 网页编辑器**。展开相应选项，复制生成的内容。在 GitHub 登录后替换 [config.js](https://github.com/iKaiao/geekbird/edit/main/config.js)，核对变更并提交。此操作无需在管理页输入令牌。
+
+提交后在 [Actions](https://github.com/iKaiao/geekbird/actions) 核对 Pages 构建，发布完成后刷新官网。通过[配置历史](https://github.com/iKaiao/geekbird/commits/main/config.js) 查看变更，必要时用旧版本的值重新发布。仅在切换主题时无需发布。
+
+### 其他部署环境
+
+GitHub Pages 通过 [config.js](config.js) 读取配置。[Cloudflare](docs/cloudflare.md) 和 [VPS](docs/vps.md) 的旧版管理服务使用单独的存储。修改这些存储不会改变 GitHub Pages。
+
+<details>
+<summary>备用 Cloudflare 部署及旧版管理说明</summary>
 
 ## Cloudflare 管理后台
 
@@ -61,7 +86,7 @@ KV 用来保存 QQ、预约和反馈链接，与管理密码是两个独立设�
 
 ### 4. 登录与日常修改
 
-打开 <https://geekbird.org/_gb-settings/>，浏览器弹出身份验证窗口时，用户名填 **`admin`**，密码填自己设置的值。
+打开该 Cloudflare 部署下的 `/_gb-settings/`，浏览器弹出身份验证窗口时，用户名填 **`admin`**，密码填自己设置的值。
 
 - **联系 QQ**：填写 5–15 位数字，不能以 0 开头；留空显示“QQ 号暂未公布”。
 - **预约链接**：填写外部预约平台的完整 `http://` 或 `https://` 链接；留空暂停预约入口。
@@ -87,6 +112,8 @@ KV 用来保存 QQ、预约和反馈链接，与管理密码是两个独立设�
 
 更多配置、故障行为与本地测试方式见 [Cloudflare 部署说明](docs/cloudflare.md)。
 
+</details>
+
 ## 页面与预约
 
 - `/`：首页，志愿维修、常见故障、团队介绍和常见问题。
@@ -106,17 +133,19 @@ geekbird/
 ├── 404.html                   两套部署共用的错误页
 ├── robots.txt                 搜索引擎抓取规则
 ├── sitemap.xml                正式站点地图
-├── config.js                  初始业务配置，Cloudflare 首次保存后以 KV 为准
+├── config.js                  GitHub Pages 公开配置
+├── admin/                     GitHub Pages 管理页和配置发布逻辑
 ├── cloudflare/
 │   ├── admin.html             管理页面，构建时内嵌于 Worker
 │   └── worker.js              密码验证、配置读取与保存
 ├── assets/
-│   ├── app.js                 链接配置、移动导航、联系窗口与服务定位
+│   ├── app.js                 链接配置、公告、移动导航、联系与服务定位
+│   ├── theme.js               初始外观、模式切换和偏好同步
 │   ├── style.css              统一视觉及响应式样式
 │   ├── fonts/                 本地中文 / 英文字体、子集样式与许可
 │   ├── logo.svg               衔着螺丝刀的蓝燕子标志
 │   ├── icons.svg              导航与操作图标
-│   └── images/                首页全景、设备图集和志愿者插画，发布清单只包含这三张 WebP
+│   └── images/                首页全景和志愿者插画各有日夜两版，另有共用设备图集
 ├── design/                    历史设计资料，不部署
 │   ├── brand/                 原始 Logo
 │   ├── originals/             历史图片原始 PNG
@@ -144,18 +173,6 @@ geekbird/
 └── .gitignore
 ```
 
-## 日常配置
-
-Cloudflare 部署后通过管理页修改以下配置。根目录 [config.js](config.js) 作为第一次保存前的默认值；纯静态部署仍直接修改此文件：
-
-- `bookingUrl`：实际外部预约平台的 HTTP(S) 链接。
-- `feedbackUrl`：外部反馈表单的 HTTP(S) 链接。
-- `emergencyQQ`：联系 QQ 号，保留字符串形式。
-
-QQ、预约和反馈链接是公开配置，管理密码只保存在 Cloudflare Secret 中。所有页面通过 `data-config-link` 声明配置键，`assets/app.js` 统一读取 `/config.js` 并绑定地址；留空或无效时只禁用对应入口并显示提示。「联系志愿者」窗口读取同一份配置，支持复制 QQ 号。
-
-兼容旧后台记录：仅缺少 `feedbackUrl` 时读取源码默认值；已保存的自定义地址或空字符串不会被覆盖。保存接口要求提交全部三个字段，旧管理页需刷新后再保存。
-
 ## 正式发布前检查
 
 ```sh
@@ -165,7 +182,7 @@ node --test tests/*.test.mjs
 
 构建仅需 Python 3；测试需要 Node.js 22 或以上。构建会生成 `dist/cloudflare/`、`dist/geekbird-cloudflare-pages.zip` 和 SHA-256 清单，检查打包文件一致性。产物只包含公开静态资源和 Pages Worker，不包含管理密码、VPS 服务、文档或原始设计稿。
 
-已补齐自定义 404、静态资源缓存规则、正式域名 canonical、`robots.txt` 和只包含三个公开页面的站点地图。后台保持无公开入口，页面和接口均禁止缓存与搜索收录。
+已补齐自定义 404、静态资源缓存规则、正式域名 canonical、`robots.txt` 和只包含三个公开页面的站点地图。管理页设置了 noindex，公开导航和站点地图均不列出管理入口。
 
 本地 Cloudflare 运行环境的完整检查方式、迁移顺序和上线验收见 [Cloudflare 部署说明](docs/cloudflare.md)。本地测试通过不代表 Cloudflare 账号中的域名、密码和 KV 已配置完成。
 
@@ -184,4 +201,4 @@ VPS 网站：<https://47.120.64.37/>，VPS 后台：<https://47.120.64.37/_gb-se
 - 服务反馈：<https://www.wjx.top/m/93298004.aspx>。
 - 若线上后台已经保存了旧公众号链接，发布后需要在后台将预约链接更新为上述表单；源码默认值不会覆盖已保存的 KV / VPS 配置。
 - 默认表单地址只维护在 `config.js`，不再写入 HTML。未启用 JavaScript 时显示启用提示，避免备用地址与配置不一致。
-- 本地静态预览：`python3 -m http.server 8080 --bind 127.0.0.1`，访问 `http://127.0.0.1:8080/`。此方式仅预览公开页面，不运行管理后台。
+- 本地静态预览：`python3 -m http.server 8080 --bind 127.0.0.1`，访问 `http://127.0.0.1:8080/`。可预览主题和管理界面。直接发布仅在指定官网的 HTTPS 页面启用。

@@ -26,9 +26,9 @@ def fetch(url):
 
 def main():
     content = Text()
-    for name in ['index.html', 'service/index.html', 'booking/index.html']:
+    for name in ['index.html', 'service/index.html', 'booking/index.html', '404.html']:
         content.feed((ROOT / name).read_text(encoding='utf-8'))
-    text = ''.join(content.parts) + (ROOT / 'assets/app.js').read_text(encoding='utf-8')
+    text = ''.join(content.parts) + ''.join((ROOT / name).read_text(encoding='utf-8') for name in ('assets/app.js', 'assets/theme.js'))
     chinese = ''.join(sorted({char for char in text if ord(char) > 127}))
     latin = ''.join(chr(code) for code in range(32, 127))
     folder = ROOT / 'assets/fonts'

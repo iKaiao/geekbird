@@ -4,6 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#ffffff">
+    <script>
+      const base = document.createElement('base');
+      base.href = location.hostname === 'ikaiao.github.io' ? '/geekbird/' : '/';
+      document.head.append(base);
+    </script>
+    <script src="config.js?v=moon1"></script>
+    <script src="assets/theme.js?v=moon1"></script>
     <title>找不到页面 · 极客鸟</title>
     <style>
       body {
@@ -31,6 +39,10 @@
         padding: 14px 28px;
       }
       a:hover { background: #0949bf; }
+      :root[data-theme="dark"] { color-scheme: dark; }
+      [data-theme="dark"] body { background: linear-gradient(#09152c, #10284a); color: #f2f7ff; }
+      [data-theme="dark"] strong { color: #80c4ff; }
+      [data-theme="dark"] p { color: #c5d4ed; }
     </style>
   </head>
   <body>
