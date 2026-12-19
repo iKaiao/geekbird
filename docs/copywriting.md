@@ -11,7 +11,7 @@
 
 ## 修改配置和文字
 
-通过[管理后台](https://www.geekbird.org/admin/) 修改公告、默认外观、预约、反馈和 QQ，对应的公开配置文件为 [config.js](../config.js)。[使用说明](../README.md#管理后台)中列出了两种发布方式。所有公开页面共用 [app.js](../assets/app.js)。访客停用 JavaScript 时，正文和折叠项仍可阅读。
+通过[管理后台](https://www.geekbird.org/admin/) 修改公告、默认外观、预约、反馈和 QQ，对应的公开配置文件为 [config.js](../config.js)。核对预览后，可以直接发布，也可以复制配置到 GitHub 网页编辑器提交。所有公开页面共用 [app.js](../assets/app.js)。访客停用 JavaScript 时，正文和折叠项仍可阅读。
 
 更新中文后运行 `python3 scripts/subset_fonts.py` 刷新本地字体子集。然后运行 `python3 scripts/cloudflare.py` 与 `node --test tests/*.test.mjs`。检查桌面和手机下的长标题、换行、服务直达链接与 QQ 联系窗口。
 
